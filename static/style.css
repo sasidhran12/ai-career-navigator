@@ -1,0 +1,473 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #f4f6ff;
+}
+
+/* Navigation */
+
+header {
+background: #071747;
+color: white;
+padding: 22px 6%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 25px;
+font-weight: bold;
+}
+
+nav {
+display: flex;
+align-items: center;
+gap: 25px;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+font-weight: bold;
+}
+
+nav a:hover {
+color: #ffd84d;
+}
+
+.register-btn {
+background: #713cf0;
+padding: 12px 24px;
+border-radius: 25px;
+}
+
+/* Hero Section */
+
+.hero {
+min-height: 580px;
+padding: 75px 8%;
+background: linear-gradient(120deg,
+#071747, #153eaa, #5927a6);
+
+color: white;
+
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 40px;
+
+}
+
+.hero-content {
+max-width: 600px;
+}
+
+.tag {
+color: #ffdf52;
+font-weight: bold;
+letter-spacing: 2px;
+}
+
+.hero h1 {
+font-size: 65px;
+margin: 25px 0;
+line-height: 1.1;
+}
+
+.hero h1 span {
+color: #ffdf52;
+}
+
+.hero h2 {
+font-size: 25px;
+margin-bottom: 20px;
+}
+
+.hero p {
+font-size: 17px;
+line-height: 1.8;
+color: #e0e8ff;
+}
+
+.hero-buttons {
+margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+display: inline-block;
+padding: 15px 28px;
+border-radius: 30px;
+text-decoration: none;
+font-weight: bold;
+margin: 8px;
+}
+
+.primary-btn {
+background: #713cf0;
+color: white;
+}
+
+.secondary-btn {
+border: 2px solid white;
+color: white;
+}
+
+.primary-btn:hover {
+background: #ffdf52;
+color: #071747;
+}
+
+.secondary-btn:hover {
+background: white;
+color: #071747;
+}
+
+/* Right Side Visual */
+
+.hero-visual {
+width: 390px;
+height: 390px;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.circle {
+position: absolute;
+width: 320px;
+height: 320px;
+background: linear-gradient(135deg,
+#7145ed, #00b7ff);
+border-radius: 50%;
+opacity: 0.5;
+}
+
+.student-card {
+position: relative;
+z-index: 2;
+width: 270px;
+padding: 35px 20px;
+text-align: center;
+background: white;
+color: #10245c;
+border-radius: 25px;
+box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.cap {
+font-size: 65px;
+}
+
+.student-card h2 {
+margin-top: 15px;
+font-size: 24px;
+}
+
+.student-card h3 {
+color: #713cf0;
+margin: 12px;
+}
+
+.ai-icon {
+font-size: 55px;
+margin: 15px;
+}
+
+.student-card p {
+color: #555;
+font-size: 14px;
+}
+
+.floating-card {
+position: absolute;
+background: white;
+color: #10245c;
+padding: 15px;
+border-radius: 15px;
+font-weight: bold;
+z-index: 3;
+box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.card-one {
+top: 25px;
+right: -15px;
+}
+
+.card-two {
+bottom: 25px;
+left: -25px;
+}
+
+/* About */
+
+.about {
+padding: 75px 10%;
+text-align: center;
+background: white;
+}
+
+.about h2,
+.features h2 {
+color: #10245c;
+font-size: 35px;
+margin-bottom: 25px;
+}
+
+.about p {
+color: #555;
+font-size: 17px;
+line-height: 1.9;
+max-width: 850px;
+margin: auto;
+}
+
+/* Features */
+
+.features {
+padding: 75px 7%;
+text-align: center;
+background: #f0f3ff;
+}
+
+.feature-container {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 22px;
+margin-top: 40px;
+}
+
+.feature-box {
+background: white;
+padding: 30px 18px;
+border-radius: 18px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+transition: 0.3s;
+}
+
+.feature-box:hover {
+transform: translateY(-8px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.feature-box h3 {
+color: #173eaa;
+margin-bottom: 15px;
+}
+
+.feature-box p {
+color: #666;
+line-height: 1.6;
+}
+
+/* Footer */
+
+footer {
+background: #071747;
+color: white;
+text-align: center;
+padding: 35px;
+line-height: 2;
+}
+
+/* Responsive */
+
+@media(max-width: 850px) {
+
+header {
+    flex-direction: column;
+    gap: 20px;
+}
+
+nav {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 5%;
+}
+
+.hero h1 {
+    font-size: 45px;
+}
+
+.hero-visual {
+    max-width: 100%;
+}
+
+.feature-container {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+}
+
+@media(max-width: 500px) {
+
+.feature-container {
+    grid-template-columns: 1fr;
+}
+
+.hero h1 {
+    font-size: 38px;
+}
+
+.hero-visual {
+    transform: scale(0.85);
+}
+
+}
+
+.register-section {
+min-height: 600px;
+padding: 60px 8%;
+display: flex;
+align-items: center;
+justify-content: space-around;
+gap: 40px;
+background: linear-gradient(120deg, #eaf0ff, #dce5ff);
+}
+
+.register-info {
+max-width: 450px;
+color: #102c80;
+}
+
+.register-info h1 {
+font-size: 42px;
+margin-bottom: 20px;
+}
+
+.register-info h2 {
+color: #713cf0;
+font-size: 30px;
+margin-bottom: 15px;
+}
+
+.register-info p {
+line-height: 1.8;
+font-size: 17px;
+}
+
+.register-icon {
+font-size: 120px;
+margin-top: 25px;
+}
+
+.register-card {
+width: 400px;
+padding: 35px;
+background: white;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+text-align: center;
+}
+
+.register-card h2 {
+color: #102c80;
+margin-bottom: 10px;
+}
+
+.register-card form {
+margin-top: 25px;
+}
+
+.register-card input {
+width: 100%;
+padding: 14px;
+margin-bottom: 15px;
+border: 1px solid #ccd3e5;
+border-radius: 10px;
+font-size: 15px;
+}
+
+.register-card button {
+width: 100%;
+padding: 15px;
+border: none;
+border-radius: 10px;
+background: linear-gradient(90deg, #713cf0, #345bdb);
+color: white;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.register-card button:hover {
+background: #102c80;
+}
+
+.login-link {
+margin-top: 20px;
+}
+
+.login-link a {
+color: #713cf0;
+text-decoration: none;
+font-weight: bold;
+}
+
+@media(max-width: 750px) {
+.register-section {
+flex-direction: column;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+}        
+
+
+/* THICK BLUE SNOW EFFECT */
+
+body:not(.home-page)::before,
+body:not(.home-page)::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9999;
+
+    background-image:
+        radial-gradient(5px 5px at 20px 30px, #0000CD 99%, transparent),
+        radial-gradient(5px 5px at 80px 90px, #0000FF 99%, transparent),
+        radial-gradient(4px 4px at 150px 150px, #00008B 99%, transparent),
+        radial-gradient(5px 5px at 250px 250px, #0000CD 99%, transparent);
+
+    background-size: 300px 300px;
+    animation: snowFall 8s linear infinite;
+}
+
+body:not(.home-page)::after {
+    background-size: 200px 200px;
+    animation-duration: 5s;
+    opacity: 0.8;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}

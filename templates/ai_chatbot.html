@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career Chatbot</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.chat-header {
+    background: #667eea;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.chat-header h2 {
+    margin: 0;
+}
+
+.chat-header p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.chat-body {
+    padding: 20px;
+    min-height: 300px;
+    max-height: 450px;
+    overflow-y: auto;
+    background: #f7f8ff;
+}
+
+.bot-message, .user-message {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    max-width: 90%;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #e5e9ff;
+    color: #333;
+}
+
+.user-message {
+    background: #667eea;
+    color: white;
+    margin-left: auto;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    outline: none;
+}
+
+.chat-form button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    background: #f0f0f0;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #e5e9ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>🤖 AI Career Chatbot</h2>
+        <p>Your Personal Career Assistant</p>
+    </div>
+
+    <div class="chat-body">
+
+        <div class="bot-message">
+            👋 Hello! Welcome to AI Career Navigator.
+
+            Ask me anything about careers, skills,
+            courses and learning roadmaps!
+        </div>
+
+        {% if question %}
+        <div class="user-message">
+            {{ question }}
+        </div>
+        {% endif %}
+
+        {% if answer %}
+        <div class="bot-message">
+            <strong>🤖 AI Assistant:</strong><br><br>
+            {{ answer }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST" action="{{ url_for('ai_chatbot') }}" class="chat-form">
+
+        <input
+            type="text"
+            name="question"
+            placeholder="Ask your career question..."
+            required
+            autocomplete="off"
+        >
+
+        <button type="submit">Send ➤</button>
+
+    </form>
+
+    <!-- BACK TO INDEX HOME PAGE -->
+
+    <a href="{{ url_for('home') }}" class="back-btn">
+        🏠 Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

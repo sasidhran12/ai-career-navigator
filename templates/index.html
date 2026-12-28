@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career Navigator</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf2ff;
+    color: #142b52;
+}
+
+/* MAIN LAYOUT */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #092451;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 12px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.logo {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 12px 5px 35px;
+    color: white;
+}
+
+.logo span {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    color: #e5efff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover {
+    background: #174b9c;
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar-menu a.active {
+    background: #1764db;
+    color: white;
+    box-shadow: 0 3px 12px #0003;
+}
+
+.menu-icon {
+    font-size: 19px;
+    min-width: 23px;
+    text-align: center;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom a {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #6282b8;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.sidebar-bottom a:hover {
+    background: #1764db;
+}
+
+/* RIGHT MAIN CONTENT */
+
+.main-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    min-height: 100vh;
+}
+
+/* TOP HEADER */
+
+.top-header {
+    height: 65px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.top-header h2 {
+    font-size: 19px;
+    color: #174b9c;
+}
+
+.top-header p {
+    font-size: 13px;
+    color: #667995;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 340px;
+    background: linear-gradient(120deg, #0865d9, #398df2, #596ce0);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 35px 6%;
+    color: white;
+    gap: 25px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #d6eaff;
+}
+
+.hero h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e8f2ff;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 19px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: white;
+    color: #1257b5;
+}
+
+.primary-btn:hover {
+    background: #dceaff;
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: #ffffff25;
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    width: 225px;
+    min-height: 240px;
+    background: white;
+    color: #174b9c;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 8px 25px #001b4535;
+}
+
+.cap {
+    font-size: 55px;
+}
+
+.hero-visual h2 {
+    margin-top: 10px;
+}
+
+.hero-visual h3 {
+    font-size: 17px;
+}
+
+.ai-icon {
+    font-size: 38px;
+    margin-top: 10px;
+}
+
+.hero-visual p {
+    color: #52709d;
+    font-size: 12px;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: white;
+    margin: 20px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.about h2 {
+    color: #1557b5;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    color: #52647e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FEATURES SECTION */
+
+.features {
+    padding: 25px;
+    margin: 20px;
+    background: #dceaff;
+    border-radius: 14px;
+}
+
+.features h2 {
+    text-align: center;
+    color: #124b9d;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* FEATURE CARDS */
+
+.feature-box {
+    background: white;
+    padding: 23px 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #263c5b;
+    border: 1px solid #c6d9f5;
+    box-shadow: 0 3px 12px #173b7010;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    border-color: #2474df;
+    box-shadow: 0 6px 18px #174b9c25;
+}
+
+.feature-box h3 {
+    color: #1557b5;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.feature-box p {
+    font-size: 12px;
+    color: #65758d;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    background: #092451;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+}
+
+footer h3,
+footer p {
+    margin: 5px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+    }
+
+    .logo {
+        padding: 5px;
+        font-size: 19px;
+    }
+
+    .logo span {
+        display: none;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .sidebar-menu a {
+        padding: 9px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 12px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .top-header {
+        padding: 12px;
+        height: auto;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-visual {
+        width: 200px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about,
+    .features {
+        margin: 12px;
+        padding: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body class="home-page">
+
+<div class="dashboard">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span>🎓</span>
+
+            AI Career<br>
+            Navigator
+
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/" class="active">
+
+                <span class="menu-icon">🏠</span>
+                Home
+
+            </a>
+
+            <a href="#about">
+
+                <span class="menu-icon">👤</span>
+                About
+
+            </a>
+
+            <a href="#features">
+
+                <span class="menu-icon">📊</span>
+                Features
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            {% if session.get('student_id') %}
+
+                <a href="{{ url_for('logout') }}">
+                    🚪 Logout
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">
+                    🔑 Login
+                </a>
+
+                <br>
+
+                <a href="{{ url_for('register') }}">
+                    📝 Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <h2>🎓 AI Career Navigator</h2>
+
+            <p>Discover Your Potential • Build Your Future</p>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tag">
+                    ✨ SMART AI CAREER GUIDANCE
+                </span>
+
+                <h1>
+                    AI Career <br>
+                    <span>Navigator</span>
+                </h1>
+
+                <h2>
+                    Discover Your Potential, Build Your Future
+                </h2>
+
+                <p>
+                    Explore your skills, discover your strengths
+                    and find the perfect career path with AI-based
+                    career recommendations and personalized guidance.
+                </p>
+
+                <div class="hero-buttons">
+
+                    {% if not session.get('student_id') %}
+
+                        <a href="{{ url_for('register') }}"
+                           class="primary-btn">
+
+                            Get Started →
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="#features"
+                           class="primary-btn">
+
+                            Explore Features →
+
+                        </a>
+
+                    {% endif %}
+
+                    <a href="#about" class="secondary-btn">
+
+                        Learn More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="cap">🎓</div>
+
+                <h2>YOUR FUTURE</h2>
+
+                <h3>STARTS HERE!</h3>
+
+                <div class="ai-icon">🤖</div>
+
+                <p>AI Powered Career Guidance</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about" id="about">
+
+            <h2>About Our Project</h2>
+
+            <p>
+                AI Career Navigator is an intelligent career guidance
+                platform designed to help students identify their skills,
+                evaluate their educational qualifications and discover
+                suitable career opportunities.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+
+        <section class="features" id="features">
+
+            <h2>Our Features</h2>
+
+            <div class="feature-container">
+
+
+                <a href="{{ url_for('education') }}"
+                   class="feature-box">
+
+                    <h3>🎓 Education Details</h3>
+
+                    <p>
+                        Record your educational qualifications.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('skills') }}"
+                   class="feature-box">
+
+                    <h3>💻 Skills Assessment</h3>
+
+                    <p>
+                        Evaluate your technical and personal skills.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('recommendation') }}"
+                   class="feature-box">
+
+                    <h3>🤖 AI Recommendation</h3>
+
+                    <p>
+                        Discover suitable career opportunities.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('resume_analysis') }}"
+                   class="feature-box">
+
+                    <h3>📄 Resume Analysis</h3>
+
+                    <p>
+                        Analyze your resume and identify your skills.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('ai_chatbot') }}"
+                   class="feature-box">
+
+                    <h3>🤖 AI Career Chatbot</h3>
+
+                    <p>
+                        Ask questions and get instant AI career guidance.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('learning_roadmap') }}"
+                   class="feature-box">
+
+                    <h3>🗺️ AI Learning Roadmap</h3>
+
+                    <p>
+                        Get a personalized AI learning roadmap
+                        based on your skills and career goals.
+                    </p>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <h3>🎓 AI Career Navigator</h3>
+
+            <p>
+                Discover Your Potential, Build Your Future.
+            </p>
+
+            <p>
+                © 2026 AI Career Navigator | All Rights Reserved
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+</html>

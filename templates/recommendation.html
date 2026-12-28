@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Career Recommendation</title><style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    color: #5268d9;
+    font-size: 27px;
+    margin: 5px;
+}
+
+.header p {
+    color: #777;
+    font-size: 13px;
+    margin: 5px;
+}
+
+/* AI RECOMMENDATION */
+
+.ai-card {
+    background: linear-gradient(120deg,#eef2ff,#f5f0ff);
+    border-left: 5px solid #667eea;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.ai-card h3 {
+    color: #5268d9;
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.ai-result {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+    max-height: 260px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    padding-right: 8px;
+}
+
+.ai-result h3 {
+    color: #5268d9;
+    font-size: 15px;
+    margin: 10px 0 5px;
+}
+
+/* THREE MODULES */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 15px;
+    align-items: stretch;
+}
+
+.module-card {
+    background: #f8f9ff;
+    border: 1px solid #dce3ff;
+    border-radius: 12px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.module-card h2 {
+    font-size: 16px;
+    color: #5268d9;
+    margin: 0 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #e0e5ff;
+}
+
+.module-content {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #444;
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    padding-right: 5px;
+}
+
+.module-content p {
+    margin: 6px 0;
+}
+
+/* LEARNING RESOURCES */
+
+.resources {
+    background: #f0f6ff;
+    border: 1px solid #cbdcff;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+}
+
+.resources h2 {
+    color: #5268d9;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.resources p {
+    color: #777;
+    font-size: 12px;
+    margin: 5px 0 9px;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 8px;
+}
+
+.resource {
+    background: white;
+    border: 1px solid #dce3ff;
+    border-radius: 9px;
+    padding: 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+.resource strong {
+    display: block;
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.resource a {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    background: #667eea;
+    padding: 7px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+}
+
+.resource a:hover {
+    background: #764ba2;
+}
+
+/* HOME BUTTON */
+
+.home-btn {
+    display: block;
+    background: linear-gradient(120deg,#667eea,#764ba2);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.home-btn:hover {
+    opacity: 0.85;
+}
+
+/* TABLET */
+
+@media(max-width:1000px) {
+
+    .module-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 13px;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .ai-result {
+        max-height: 300px;
+    }
+
+}
+
+</style></head><body><div class="container"><!-- HEADER -->
+
+<div class="header">
+
+    <h1>🤖 AI Career Recommendation</h1>
+
+    <p>Discover Your Potential • Build Your Future</p>
+
+</div>
+
+
+<!-- AI RECOMMENDATION -->
+
+<div class="ai-card">
+
+    <h3>✨ Your Personalised AI Recommendation</h3>
+
+    {% if ai_recommendation %}
+
+    <div class="ai-result" id="aiResult"></div>
+
+    {% else %}
+
+    <p>AI recommendation is not available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- THREE MODULE DETAILS -->
+
+<div class="module-grid">
+
+
+    <!-- SKILLS ASSESSMENT -->
+
+    <div class="module-card">
+
+        <h2>📊 1. Skills Assessment</h2>
+
+        <div class="module-content">
+
+        {% if skills %}
+
+            {% for skill in skills %}
+
+            <p>
+                <strong>{{ skill.skill_name }}</strong>
+                - {{ skill.skill_level }}
+            </p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No skills assessment details found.</p>
+
+        {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILL GAP ANALYSIS -->
+
+    <div class="module-card">
+
+        <h2>🎯 2. Skill Gap Analysis</h2>
+
+        <div class="module-content">
+
+        {% if skill_gap %}
+
+            <p>
+                <strong>Career:</strong>
+                {{ skill_gap.career_field }}
+            </p>
+
+            <p>
+                <strong>Existing Skills:</strong>
+                {{ skill_gap.existing_skills }}
+            </p>
+
+            <p>
+                <strong>Missing Skills:</strong>
+                {{ skill_gap.missing_skills }}
+            </p>
+
+        {% else %}
+
+            <p>No skill gap details found.</p>
+
+        {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- CAREER INTERESTS -->
+
+    <div class="module-card">
+
+        <h2>💼 3. Career Interests</h2>
+
+        <div class="module-content">
+
+        {% if interests %}
+
+            <p>
+                <strong>Career Field:</strong>
+                {{ interests.career_field }}
+            </p>
+
+            <p>
+                <strong>Job Role:</strong>
+                {{ interests.job_role }}
+            </p>
+
+            <p>
+                <strong>Work Preference:</strong>
+                {{ interests.work_preference }}
+            </p>
+
+            <p>
+                <strong>Career Goal:</strong>
+                {{ interests.career_goal }}
+            </p>
+
+            <p>
+                <strong>Expected Salary:</strong>
+                {{ interests.expected_salary }}
+            </p>
+
+        {% else %}
+
+            <p>No career interests details found.</p>
+
+        {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LEARNING RESOURCES -->
+
+<div class="resources">
+
+    <h2>📚 Recommended Learning Resources</h2>
+
+    <p>Improve your missing skills using these resources.</p>
+
+    <div class="resource-grid">
+
+    {% if learning_links %}
+
+        {% for item in learning_links %}
+
+        <div class="resource">
+
+            <strong>📖 {{ item.skill }}</strong>
+
+            <a href="{{ item.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Start Learning →
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No learning resources available.</p>
+
+    {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- BACK BUTTON -->
+
+<a href="{{ url_for('home') }}" class="home-btn">
+
+    ← Back to Home
+
+</a>
+
+</div><!-- FORMAT AI RESPONSE -->{% if ai_recommendation %}
+
+<script>
+
+const aiText = {{ ai_recommendation | tojson }};
+
+function formatAI(text) {
+
+    let safe = String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    safe = safe.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+
+    safe = safe.replace(/^## (.*)$/gm, "<h3>$1</h3>");
+
+    safe = safe.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+    safe = safe.replace(/\n/g, "<br>");
+
+    return safe;
+}
+
+document.getElementById("aiResult").innerHTML =
+    formatAI(aiText);
+
+</script>{% endif %}
+
+</body>
+</html>

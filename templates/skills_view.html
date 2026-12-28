@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Skills</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 35px;
+            max-width: 750px;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .details {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            background: #f8f9ff;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        strong {
+            color: #444;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #764ba2;
+        }
+
+        @media (max-width: 500px) {
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Skills</h1>
+
+    {% if skills %}
+
+    <div class="skills-list">
+
+        {% for skill in skills %}
+
+        <div class="details">
+            <strong>{{ skill.skill_name }}</strong>
+            : {{ skill.skill_level }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <h3>No Skills Found!</h3>
+
+    {% endif %}
+
+    <a href="{{ url_for('career_interests') }}">
+        continue to Career Interests 
+    </a>
+
+</div>
+
+</body>
+</html>

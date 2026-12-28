@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Learning Roadmap</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#dceaff,#eef5ff);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(120deg,#123c82,#287be0);
+    color: white;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 15px #00000020;
+}
+
+.header h1 {
+    font-size: 29px;
+    margin: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 5px;
+}
+
+/* CAREER BOX */
+
+.career {
+    background: white;
+    padding: 17px 22px;
+    border-radius: 13px;
+    border-left: 6px solid #1769db;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.career h2 {
+    color: #173b70;
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.career h3 {
+    color: #287be0;
+    font-size: 21px;
+    margin: 5px 0;
+}
+
+.career p {
+    margin: 5px 0;
+}
+
+/* PERSONALIZED SECTIONS */
+
+.section-card {
+    background: white;
+    padding: 18px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px #00000012;
+    line-height: 1.7;
+}
+
+.section-card h2 {
+    color: #173b70;
+    font-size: 20px;
+    margin-top: 0;
+    border-bottom: 2px solid #e5efff;
+    padding-bottom: 8px;
+}
+
+.section-content {
+    color: #444;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.section-content p {
+    margin-bottom: 8px;
+}
+
+.section-content ul,
+.section-content ol {
+    padding-left: 23px;
+}
+
+.section-content li {
+    margin-bottom: 5px;
+}
+
+/* SECTION COLORS */
+
+.section-card.color-1 {
+    border-left: 6px solid #19a66a;
+}
+
+.section-card.color-2 {
+    border-left: 6px solid #8545d8;
+}
+
+.section-card.color-3 {
+    border-left: 6px solid #ef792c;
+}
+
+.section-card.color-4 {
+    border-left: 6px solid #119b9b;
+}
+
+.section-card.color-5 {
+    border-left: 6px solid #e0a020;
+}
+
+/* LEARNING RESOURCES */
+
+.resources {
+    background: linear-gradient(135deg,#f7faff,#edf4ff);
+    padding: 18px;
+    border-radius: 18px;
+    margin-top: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.resources h2 {
+    grid-column: 1 / -1;
+    color: #102d68;
+    text-align: center;
+    font-size: 26px;
+    margin: 0;
+}
+
+.resources > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #52617b;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+/* RESOURCE CARD */
+
+.resource-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: white;
+    border: 1px solid #ccdcff;
+    border-radius: 14px;
+
+    padding: 15px;
+    margin: 0;
+
+    min-height: 120px;
+
+    box-shadow: 0 3px 10px #00000008;
+
+    transition: 0.3s;
+}
+
+.resource-card:hover {
+    transform: translateY(-3px);
+    border-color: #1769db;
+    box-shadow: 0 5px 15px #1769db20;
+}
+
+/* LEFT ICON */
+
+.resource-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg,#d8e9ff,#eaf2ff);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+}
+
+/* DETAILS */
+
+.resource-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.resource-details h3 {
+    color: #102d68;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+/* BUTTONS */
+
+.resource-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.resource-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 9px 12px;
+
+    border-radius: 9px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.tamil {
+    background: linear-gradient(120deg,#ff0750,#ed174c);
+}
+
+.english {
+    background: linear-gradient(120deg,#0788ff,#0871e9);
+}
+
+.resource-link:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+/* RIGHT BADGE */
+
+.resource-badge {
+    display: none;
+}
+
+/* GENERATE BUTTON */
+
+.generate-btn,
+.next-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 17px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #1769db;
+    color: white;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.generate-btn:hover,
+.next-btn:hover {
+    background: #104477;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.empty h2 {
+    color: #1769db;
+}
+
+/* TABLET */
+
+@media(max-width:850px) {
+
+    .resources {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .resource-card {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .resources {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .resource-card {
+        min-height: 105px;
+        flex-wrap: nowrap;
+        padding: 12px;
+    }
+
+    .resource-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 22px;
+    }
+
+    .resource-details h3 {
+        font-size: 17px;
+        margin-bottom: 9px;
+    }
+
+    .resource-buttons {
+        gap: 6px;
+    }
+
+    .resource-link {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🎯 AI Learning Roadmap</h1>
+
+        <p>Learn • Practice • Build • Grow</p>
+
+        <p>Your Personalized Career Learning Journey</p>
+
+    </div>
+
+
+    <!-- RECOMMENDED CAREER -->
+
+    <div class="career">
+
+        <h2>💼 Recommended Career</h2>
+
+        <h3>{{ recommended_career }}</h3>
+
+        <p>Duration: 6 Months</p>
+
+    </div>
+
+
+    {% if not roadmap_content %}
+
+    <!-- EMPTY MESSAGE -->
+
+    <div class="empty">
+
+        <h2>🚀 Ready to Start Learning?</h2>
+
+        <p>
+            Gemini AI will analyse your Skills Assessment,
+            Skill Gap Analysis and Career Interests
+            to generate your personalized learning roadmap.
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <!-- PERSONALIZED LEARNING PLAN -->
+
+    <h2 style="color:#173b70;">
+        📚 Your Personalized Learning Plan
+    </h2>
+
+    {% for section in roadmap_sections %}
+
+    <div class="section-card color-{{ loop.index }}">
+
+        <h2>{{ section.title }}</h2>
+
+        <div class="section-content">
+
+            {{ section.content | safe }}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+
+    <!-- LEARNING RESOURCES -->
+
+    <div class="resources">
+
+        <h2>📚 Learning Resources</h2>
+
+        <p>
+            Learn your career skills through Tamil and English tutorials.
+        </p>
+
+        {% for resource in learning_resources %}
+
+        <div class="resource-card">
+
+            <!-- ICON -->
+
+            <div class="resource-icon">
+                💻
+            </div>
+
+            <!-- TOPIC -->
+
+            <div class="resource-details">
+
+                <h3>{{ resource.topic }}</h3>
+
+                <div class="resource-buttons">
+
+                    <a href="{{ resource.tamil_link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="resource-link tamil">
+
+                        ▶ Tamil YouTube
+
+                    </a>
+
+                    <a href="{{ resource.english_link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="resource-link english">
+
+                        ▶ English YouTube
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- GENERATE AI ROADMAP -->
+
+    <form method="POST"
+          action="{{ url_for('learning_roadmap') }}">
+
+        <button type="submit" class="generate-btn">
+
+            🤖 Generate AI Learning Roadmap
+
+        </button>
+
+    </form>
+
+
+    <!-- BACK BUTTON -->
+
+    <a href="{{ url_for('recommendation') }}"
+       class="next-btn">
+
+        ← Back to AI Career Recommendation
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

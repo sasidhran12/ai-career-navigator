@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .resume-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            color: #222;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .resume-container h1 {
+            text-align: center;
+            color: #243b75;
+        }
+
+        .upload-box {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed #536dfe;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .analyze-btn {
+            background: #536dfe;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f3f5ff;
+            border-radius: 12px;
+        }
+
+        .score {
+            font-size: 45px;
+            color: #304ffe;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .progress {
+            background: #ddd;
+            height: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #536dfe;
+        }
+
+        .result-box li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <h1>📄 Resume Analysis</h1>
+
+    <p style="text-align:center;">
+        Upload your resume and check your skills and resume score.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('resume_analysis') }}"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <h2>Upload Your Resume</h2>
+
+            <p>Choose PDF or DOCX file</p>
+
+            <input type="file"
+                   name="resume"
+                   accept=".pdf,.docx"
+                   required>
+
+            <br><br>
+
+            <button type="submit" class="analyze-btn">
+                Analyze Resume
+            </button>
+
+        </div>
+
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:red;text-align:center;">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h2>Resume Analysis Result</h2>
+
+        <p><b>File:</b> {{ result.filename }}</p>
+
+        <h3 style="text-align:center;">
+            Your Resume Score
+        </h3>
+
+        <div class="score">
+            {{ result.resume_score }}%
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar"
+                 style="width: {{ result.resume_score }}%;">
+            </div>
+        </div>
+
+        <h3>✅ Skills Found</h3>
+
+        {% if result.extracted_skills %}
+            <ul>
+                {% for skill in result.extracted_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No skills detected.</p>
+        {% endif %}
+
+        <h3>📚 Skills to Develop</h3>
+
+        <ul>
+            {% for skill in result.suggested_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Resume Section Analysis</h3>
+
+        <ul>
+            <li>Education:
+                {{ 'Available' if result.education else 'Missing' }}
+            </li>
+
+            <li>Projects:
+                {{ 'Available' if result.projects else 'Missing' }}
+            </li>
+
+            <li>Certifications:
+                {{ 'Available' if result.certifications else 'Missing' }}
+            </li>
+
+            <li>Experience:
+                {{ 'Available' if result.experience else 'Missing' }}
+            </li>
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

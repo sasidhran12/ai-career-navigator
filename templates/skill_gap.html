@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Gap Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 750px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+        }
+
+        .card {
+            background: #f0f4ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .details {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            line-height: 1.8;
+        }
+
+        strong {
+            color: #333;
+        }
+
+        .next-btn {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .next-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Skill Gap Analysis</h1>
+
+    {% if data %}
+
+        <div class="card">
+
+            <div class="details">
+                <strong>Career Field:</strong><br>
+                {{ data.career_field }}
+            </div>
+
+            <div class="details">
+                <strong>Existing Skills:</strong><br>
+                {{ data.existing_skills }}
+            </div>
+
+            <div class="details">
+                <strong>Missing Skills:</strong><br>
+                {{ data.missing_skills }}
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h3>No Skill Gap Details Available!</h3>
+            <p>Please complete your career recommendation first.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="next-btn">
+        ⬅ Back to Menu
+    </a>
+
+</div>
+
+</body>
+</html>

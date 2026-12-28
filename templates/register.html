@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title><link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head><body><header>
+    <div class="logo">🎓 AI Career Navigator</div><nav>
+    <a href="/">Home</a>
+    <a href="{{ url_for('login') }}">Login</a>
+</nav>
+
+</header><section class="register-section"><div class="register-info">
+    <h1>Start Your Career Journey!</h1>
+    <h2>Register Now</h2>
+    <p>Create your student account and discover your future career opportunities with AI.</p>
+    <div class="register-icon">🎓</div>
+</div>
+
+<div class="register-card">
+
+    <h2>Student Registration</h2>
+    <p>Create Your Account</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <input type="text" name="name"
+        placeholder="Full Name" required>
+
+        <input type="email" name="email"
+        placeholder="Email Address" required>
+
+        <input type="password" name="password"
+        placeholder="Password" required>
+
+        <input type="password" name="confirm_password"
+        placeholder="Confirm Password" required>
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+</div>
+
+</section><footer>
+    <p>© 2026 AI Career Navigator | All Rights Reserved</p>
+</footer></body>
+</html>

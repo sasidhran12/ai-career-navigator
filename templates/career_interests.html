@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Interests</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Career Interests</h2>
+
+    <form method="POST" action="{{ url_for('career_interests') }}">
+
+        <label>Interested Career Field</label>
+        <select name="career_field" required>
+            <option value="">Select Career Field</option>
+            <option>Web Development</option>
+            <option>Software Development</option>
+            <option>Data Science</option>
+            <option>Cyber Security</option>
+            <option>Cloud Computing</option>
+            <option>AI & Machine Learning</option>
+        </select>
+
+        <label>Preferred Job Role</label>
+        <select name="job_role" required>
+            <option value="">Select Job Role</option>
+            <option>Web Developer</option>
+            <option>Software Developer</option>
+            <option>Data Analyst</option>
+            <option>Cyber Security Analyst</option>
+            <option>Cloud Engineer</option>
+            <option>AI Engineer</option>
+        </select>
+
+        <label>Work Preference</label>
+        <select name="work_preference" required>
+            <option value="">Select Preference</option>
+            <option>Work From Home</option>
+            <option>Office</option>
+            <option>Hybrid</option>
+        </select>
+
+        <label>Career Goal</label>
+        <select name="career_goal" required>
+            <option value="">Select Career Goal</option>
+            <option>Private Job</option>
+            <option>Government Job</option>
+            <option>Higher Studies</option>
+            <option>Freelancing</option>
+        </select>
+
+        <label>Expected Salary (Per Month)</label>
+        <input type="number" name="expected_salary"
+               placeholder="Enter expected salary" min="0" required>
+
+        <button type="submit">Save Career Interests</button>
+
+    </form>
+</div>
+
+</body>
+</html>
