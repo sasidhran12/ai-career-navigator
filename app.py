@@ -789,10 +789,12 @@ def learning_roadmap():
     if 'student_id' not in session:
         return redirect(url_for('login'))
 
-    conn = get_db()
-    cursor = conn.cursor(dictionary=True)
+    conn = None
+    cursor = None
 
     try:
+        conn = get_db()
+        cursor = conn.cursor(dictionary=True)
 
         student_id = session['student_id']
 
@@ -800,7 +802,9 @@ def learning_roadmap():
         roadmap_sections = []
         learning_resources = []
 
-        # 1. GET STUDENT SKILLS
+        # =====================================
+        # 1. SKILLS ASSESSMENT
+        # =====================================
 
         cursor.execute("""
             SELECT skill_name, skill_level
@@ -810,7 +814,9 @@ def learning_roadmap():
 
         skills = cursor.fetchall()
 
-        # 2. GET LATEST SKILL GAP
+        # =====================================
+        # 2. SKILL GAP ANALYSIS
+        # =====================================
 
         cursor.execute("""
             SELECT career_field, existing_skills, missing_skills
@@ -822,7 +828,9 @@ def learning_roadmap():
 
         skill_gap = cursor.fetchone()
 
-        # 3. GET CAREER INTERESTS
+        # =====================================
+        # 3. CAREER INTERESTS
+        # =====================================
 
         cursor.execute("""
             SELECT career_field, job_role, career_goal
@@ -834,7 +842,9 @@ def learning_roadmap():
 
         interests = cursor.fetchone()
 
-        # 4. CHECK STUDENT DATA
+        # =====================================
+        # 4. CHECK ALL MODULES
+        # =====================================
 
         if not skills or not skill_gap or not interests:
 
@@ -842,63 +852,93 @@ def learning_roadmap():
 
             return redirect(url_for('home'))
 
-        recommended_career = skill_gap['career_field']
+        # Career Interests is the main target
 
-        # 5. GENERATE ROADMAP USING GEMINI AI
+        selected_career = interests['career_field']
+
+        selected_job_role = (
+            interests.get('job_role') or 'Not Specified'
+        )
+
+        recommended_career = selected_career
+
+        # =====================================
+        # 5. GENERATE ROADMAP USING GEMINI
+        # =====================================
 
         if request.method == 'POST':
 
             prompt = f"""
-            You are an expert AI Career Guidance Assistant.
+You are an expert AI Career Guidance Assistant.
 
-            Create a personalized learning roadmap.
+Generate a personalized Learning Roadmap.
 
-            STUDENT SKILLS:
-            {skills}
+MODULE 1 - SKILLS ASSESSMENT:
 
-            SKILL GAP ANALYSIS:
-            Existing Skills: {skill_gap['existing_skills']}
-            Missing Skills: {skill_gap['missing_skills']}
+Student Skills:
+{skills}
 
-            CAREER INTERESTS:
-            Career Field: {interests['career_field']}
-            Job Role: {interests['job_role']}
-            Career Goal: {interests['career_goal']}
+MODULE 2 - SKILL GAP ANALYSIS:
 
-            RECOMMENDED CAREER:
-            {recommended_career}
+Career Field:
+{skill_gap['career_field']}
 
-            Generate a personalized roadmap.
+Existing Skills:
+{skill_gap['existing_skills']}
 
-            IMPORTANT:
+Missing Skills:
+{skill_gap['missing_skills']}
 
-            - Focus only on the recommended career.
-            - Consider existing and missing skills.
-            - Use simple English.
-            - Give practical learning guidance.
-            - Use clear bullet points.
-            - Do not skip any section.
+MODULE 3 - CAREER INTERESTS:
 
-            Use EXACTLY these 5 headings:
+Selected Career Field:
+{selected_career}
 
-            1. Career Goal
-            2. Skills to Learn
-            3. Step-by-Step Learning Plan
-            4. Personal Skills Improvement
-            5. Career Preparation
+Selected Job Role:
+{selected_job_role}
 
-            Write each heading on a separate line.
-            Use Markdown headings for all five sections.
+Career Goal:
+{interests['career_goal']}
 
-            Do not include Practical Projects as a separate section.
-            """
+MODULE 4 - AI CAREER RECOMMENDATION ANALYSIS:
+
+Analyse the student's skills, skill gaps and career interests.
+Identify suitable job roles within the selected career field.
+
+IMPORTANT RULES:
+
+1. Give priority to the latest Career Interests.
+2. Selected Career Field: {selected_career}
+3. Selected Job Role: {selected_job_role}
+4. Do not use previously selected career fields.
+5. Do not recommend unrelated careers.
+6. Analyse existing skills.
+7. Analyse missing skills.
+8. Include skills that the student needs to improve.
+9. Generate a roadmap specifically for the selected career.
+10. Use simple English.
+11. Give practical learning guidance.
+12. Do not invent student information.
+
+Use EXACTLY these five headings:
+
+1. Career Goal
+2. Skills to Learn
+3. Step-by-Step Learning Plan
+4. Personal Skills Improvement
+5. Career Preparation
+
+Use Markdown headings.
+
+Do not include Practical Projects as a separate section.
+"""
 
             response = client.models.generate_content(
                 model=MODEL_NAME,
                 contents=prompt
             )
 
-            roadmap_content = response.text
+            roadmap_content = (response.text or "").strip()
 
             if not roadmap_content:
 
@@ -906,7 +946,9 @@ def learning_roadmap():
 
                 return redirect(url_for('learning_roadmap'))
 
-            # 6. SAVE ROADMAP IN MYSQL
+            # =====================================
+            # 6. SAVE NEW ROADMAP
+            # =====================================
 
             cursor.execute("""
                 INSERT INTO ai_learning_roadmaps
@@ -914,21 +956,27 @@ def learning_roadmap():
                 VALUES (%s, %s, %s)
             """, (
                 student_id,
-                recommended_career,
+                selected_career,
                 roadmap_content
             ))
 
             conn.commit()
 
-        # 7. GET LATEST ROADMAP
+        # =====================================
+        # 7. GET ROADMAP FOR CURRENT CAREER ONLY
+        # =====================================
 
         cursor.execute("""
             SELECT recommended_career, roadmap_content, created_at
             FROM ai_learning_roadmaps
             WHERE student_id = %s
+            AND recommended_career = %s
             ORDER BY id DESC
             LIMIT 1
-        """, (student_id,))
+        """, (
+            student_id,
+            selected_career
+        ))
 
         roadmap = cursor.fetchone()
 
@@ -936,11 +984,13 @@ def learning_roadmap():
 
             roadmap_content = roadmap['roadmap_content']
 
-            recommended_career = roadmap['recommended_career']
+            recommended_career = selected_career
 
+        # =====================================
         # 8. DYNAMIC LEARNING RESOURCES
+        # =====================================
 
-        career = (recommended_career or "").lower()
+        career = selected_career.lower()
 
         if "data" in career or "analyst" in career:
 
@@ -957,9 +1007,9 @@ def learning_roadmap():
             topics = [
                 ("Cloud Computing", "Cloud computing in Tamil", "Cloud computing full course"),
                 ("AWS", "AWS tutorial in Tamil", "AWS full course"),
-                ("Microsoft Azure", "Azure tutorial in Tamil", "Microsoft Azure full course"),
+                ("Microsoft Azure", "Azure tutorial in Tamil", "Azure full course"),
                 ("Linux", "Linux tutorial in Tamil", "Linux full course"),
-                ("Networking", "Computer networking in Tamil", "Computer networking full course"),
+                ("Networking", "Networking tutorial in Tamil", "Networking full course"),
                 ("Docker", "Docker tutorial in Tamil", "Docker full course")
             ]
 
@@ -989,7 +1039,7 @@ def learning_roadmap():
 
             topics = [
                 ("Python Programming", "Python tutorial in Tamil", "Python full course"),
-                ("Mathematics for AI", "Maths for machine learning in Tamil", "Mathematics for machine learning"),
+                ("Mathematics for AI", "Maths for AI in Tamil", "Mathematics for AI"),
                 ("Machine Learning", "Machine learning in Tamil", "Machine learning full course"),
                 ("Deep Learning", "Deep learning in Tamil", "Deep learning full course"),
                 ("Neural Networks", "Neural networks in Tamil", "Neural networks tutorial"),
@@ -1020,7 +1070,9 @@ def learning_roadmap():
 
             })
 
-        # 9. CONVERT ROADMAP INTO FIVE SEPARATE SECTIONS
+        # =====================================
+        # 9. SPLIT INTO FIVE SECTIONS
+        # =====================================
 
         section_titles = [
             "Career Goal",
@@ -1056,9 +1108,11 @@ def learning_roadmap():
 
                 clean_line = line.strip()
 
-                # Remove Markdown formatting
-
-                clean_line = re.sub(r'[*_`]', '', clean_line)
+                clean_line = re.sub(
+                    r'[*_`]',
+                    '',
+                    clean_line
+                )
 
                 clean_line = clean_line.lstrip('#').strip()
 
@@ -1093,41 +1147,40 @@ def learning_roadmap():
 
                     current_content.append(line)
 
-            # SAVE LAST SECTION
-
             save_section()
 
-        # 10. DISPLAY PAGE
+        # =====================================
+        # 10. DISPLAY LEARNING ROADMAP
+        # =====================================
 
         return render_template(
-
             'learning_roadmap.html',
-
             roadmap_content=roadmap_content,
-
             roadmap_sections=roadmap_sections,
-
             recommended_career=recommended_career,
-
             learning_resources=learning_resources
-
         )
 
     except Exception as e:
 
-        conn.rollback()
+        if conn:
+            conn.rollback()
 
-        print("AI Learning Roadmap Error:", e)
+        print("AI Learning Roadmap Error:", str(e))
 
-        flash("Error generating Learning Roadmap. Please try again.")
+        flash("Error generating Learning Roadmap: " + str(e))
 
         return redirect(url_for('home'))
 
     finally:
 
-        cursor.close()
+        if cursor:
+            cursor.close()
 
-        conn.close()
+        if conn:
+            conn.close()
+
+   
 # =====================================
 # RESUME ANALYSIS
 # =====================================
