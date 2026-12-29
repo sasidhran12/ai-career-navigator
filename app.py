@@ -22,10 +22,12 @@ app.secret_key = "career_navigator_secret"
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="MYSQL_PASSWORD",
-        database="career_navigator"
+        host=os.getenv("MYSQL_HOST"),
+        port=int(os.getenv("MYSQL_PORT")),
+        user=os.getenv("MYSQL_USER"),
+        password=os.getenv("MYSQL_PASSWORD"),
+        database=os.getenv("MYSQL_DATABASE"),
+        ssl_disabled=False
     )
 
 
