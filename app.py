@@ -8,6 +8,7 @@ import os
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader
 from docx import Document
+from dotenv import load_dotenv
 from gemini_config import client, MODEL_NAME
 
 load_dotenv()
