@@ -1,115 +1,208 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Career Interests</title>
-    <style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career Interests</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        margin: 0;
+        padding: 30px;
+    }
+
+    .container {
+        width: 450px;
+        max-width: 100%;
+        margin: 30px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #243b55;
+    }
+
+    .info {
+        background: #eef2f7;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 11px;
+        margin-top: 7px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 25px;
+        background: #243b55;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #141e30;
+    }
+
+    .ai-note {
+        color: #52657a;
+        font-size: 13px;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    @media(max-width: 500px) {
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            margin: 0;
-            padding: 30px;
+            padding: 10px;
         }
 
         .container {
-            width: 450px;
-            margin: 30px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            padding: 22px;
         }
+    }
 
-        h2 {
-            text-align: center;
-            color: #243b55;
-        }
+</style>
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
+</head><body><div class="container"><h2>AI Career Interests</h2>
 
-        select, input {
-            width: 100%;
-            padding: 11px;
-            margin-top: 7px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            box-sizing: border-box;
-        }
+<div class="info">
 
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 25px;
-            background: #243b55;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+    <b>Course:</b> {{ education.course }}<br>
 
-        button:hover {
-            background: #141e30;
-        }
-    </style>
-</head>
-<body>
+    <b>Department:</b> {{ education.department }}
 
-<div class="container">
-    <h2>Career Interests</h2>
+    <p>
+        AI has suggested career fields and job roles
+        based on your education and skills.
+    </p>
 
-    <form method="POST" action="{{ url_for('career_interests') }}">
-
-        <label>Interested Career Field</label>
-        <select name="career_field" required>
-            <option value="">Select Career Field</option>
-            <option>Web Development</option>
-            <option>Software Development</option>
-            <option>Data Science</option>
-            <option>Cyber Security</option>
-            <option>Cloud Computing</option>
-            <option>AI & Machine Learning</option>
-        </select>
-
-        <label>Preferred Job Role</label>
-        <select name="job_role" required>
-            <option value="">Select Job Role</option>
-            <option>Web Developer</option>
-            <option>Software Developer</option>
-            <option>Data Analyst</option>
-            <option>Cyber Security Analyst</option>
-            <option>Cloud Engineer</option>
-            <option>AI Engineer</option>
-        </select>
-
-        <label>Work Preference</label>
-        <select name="work_preference" required>
-            <option value="">Select Preference</option>
-            <option>Work From Home</option>
-            <option>Office</option>
-            <option>Hybrid</option>
-        </select>
-
-        <label>Career Goal</label>
-        <select name="career_goal" required>
-            <option value="">Select Career Goal</option>
-            <option>Private Job</option>
-            <option>Government Job</option>
-            <option>Higher Studies</option>
-            <option>Freelancing</option>
-        </select>
-
-        <label>Expected Salary (Per Month)</label>
-        <input type="number" name="expected_salary"
-               placeholder="Enter expected salary" min="0" required>
-
-        <button type="submit">Save Career Interests</button>
-
-    </form>
 </div>
 
-</body>
-</html>
+<form method="POST" action="{{ url_for('career_interests') }}">
+
+    <!-- AI CAREER FIELD -->
+
+    <label>Interested Career Field</label>
+
+    <select name="career_field" required>
+
+        <option value="">Select Career Field</option>
+
+        {% for field in career_fields %}
+
+            <option value="{{ field }}">
+                {{ field }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <!-- AI JOB ROLE -->
+
+    <label>Preferred Job Role</label>
+
+    <select name="job_role" required>
+
+        <option value="">Select Job Role</option>
+
+        {% for role in job_roles %}
+
+            <option value="{{ role }}">
+                {{ role }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <!-- WORK PREFERENCE -->
+
+    <label>Work Preference</label>
+
+    <select name="work_preference" required>
+
+        <option value="">Select Preference</option>
+
+        <option value="Work From Home">Work From Home</option>
+
+        <option value="Office">Office</option>
+
+        <option value="Hybrid">Hybrid</option>
+
+    </select>
+
+
+    <!-- CAREER GOAL -->
+
+    <label>Career Goal</label>
+
+    <select name="career_goal" required>
+
+        <option value="">Select Career Goal</option>
+
+        <option value="Private Job">Private Job</option>
+
+        <option value="Government Job">Government Job</option>
+
+        <option value="Higher Studies">Higher Studies</option>
+
+        <option value="Freelancing">Freelancing</option>
+
+    </select>
+
+
+    <!-- EXPECTED SALARY -->
+
+    <label>Expected Salary (Per Month)</label>
+
+    <input
+        type="number"
+        name="expected_salary"
+        placeholder="Enter expected salary"
+        min="0"
+        required
+    >
+
+
+    <p class="ai-note">
+        AI Career Suggestions are based on your Education
+        and Skills Assessment.
+    </p>
+
+
+    <button type="submit">
+        Save Career Interests
+    </button>
+
+</form>
+
+</div></body></html>
