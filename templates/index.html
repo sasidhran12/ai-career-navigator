@@ -4,7 +4,7 @@
 
 {% block extra_css %}
 
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><style>
+<style>
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,8 +12,10 @@
 }
 
 body {
-    color: #ffffff;
+    color: white;
 }
+
+/* DASHBOARD */
 
 .dashboard {
     display: flex;
@@ -29,9 +31,8 @@ body {
     top: 0;
     left: 0;
     padding: 25px 12px;
-    background: rgba(8, 21, 47, 0.94);
-    border-right: 1px solid rgba(255,255,255,0.12);
-    backdrop-filter: blur(15px);
+    background: #09152f;
+    border-right: 1px solid #34446b;
     color: white;
     display: flex;
     flex-direction: column;
@@ -75,7 +76,7 @@ body {
 .sidebar-menu a.active {
     background: linear-gradient(120deg, #315BDB, #764BA2);
     color: white;
-    transform: translateX(4px);
+    transform: translateX(3px);
 }
 
 .menu-icon {
@@ -119,9 +120,8 @@ body {
 
 .top-header {
     min-height: 70px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255,255,255,0.12);
+    background: #111e40;
+    border-bottom: 1px solid #34446b;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -143,17 +143,13 @@ body {
 
 .hero {
     min-height: 390px;
-    background: linear-gradient(120deg,
-        rgba(49,91,219,0.55),
-        rgba(118,75,162,0.55));
+    background: linear-gradient(120deg, #172e68, #38245f);
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 45px 6%;
     color: white;
     gap: 25px;
-    position: relative;
-    overflow: hidden;
 }
 
 .hero-content {
@@ -221,7 +217,7 @@ body {
 }
 
 .secondary-btn:hover {
-    background: rgba(255,255,255,0.15);
+    background: #ffffff20;
     transform: translateY(-4px);
 }
 
@@ -230,9 +226,8 @@ body {
 .hero-visual {
     width: 235px;
     min-height: 250px;
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.25);
+    background: #202e59;
+    border: 1px solid #6473a5;
     border-radius: 22px;
     display: flex;
     flex-direction: column;
@@ -240,13 +235,17 @@ body {
     align-items: center;
     text-align: center;
     padding: 22px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px #0005;
     animation: floatCard 4s ease-in-out infinite;
 }
 
 @keyframes floatCard {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .cap {
@@ -275,14 +274,13 @@ body {
 /* ABOUT */
 
 .about {
-    background: rgba(255,255,255,0.09);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.14);
+    background: #142447;
+    border: 1px solid #344b78;
     margin: 22px;
     padding: 30px;
     text-align: center;
     border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 5px 20px #0003;
 }
 
 .about h2 {
@@ -304,8 +302,8 @@ body {
 .features {
     padding: 30px;
     margin: 22px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: #101d3b;
+    border: 1px solid #34446b;
     border-radius: 17px;
 }
 
@@ -322,43 +320,44 @@ body {
     gap: 18px;
 }
 
+/* FEATURE CARDS */
+
 .feature-box {
-    background: rgba(255,255,255,0.09);
-    backdrop-filter: blur(15px);
+    background: linear-gradient(145deg, #202e59, #29234f);
     padding: 25px 17px;
     border-radius: 15px;
     text-decoration: none;
     color: white;
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    border: 1px solid #53618f;
+    box-shadow: 0 5px 15px #0003;
     transition: 0.3s ease;
     text-align: center;
 }
 
 .feature-box:hover {
     transform: translateY(-7px);
-    border-color: #9b8cff;
-    background: rgba(118,75,162,0.25);
-    box-shadow: 0 10px 25px rgba(80,65,180,0.25);
+    border-color: #a995ff;
+    background: linear-gradient(145deg, #30457b, #49336f);
+    box-shadow: 0 10px 25px #392a7c70;
 }
 
 .feature-box h3 {
-    color: #c9b5ff;
-    font-size: 15px;
+    color: #ffffff;
+    font-size: 16px;
     margin-bottom: 12px;
 }
 
 .feature-box p {
-    font-size: 12px;
-    color: #dce5ff;
+    font-size: 13px;
+    color: #d6e1ff;
     line-height: 1.7;
 }
 
 /* FOOTER */
 
 footer {
-    background: rgba(8,21,47,0.85);
-    border-top: 1px solid rgba(255,255,255,0.12);
+    background: #09152f;
+    border-top: 1px solid #34446b;
     color: white;
     text-align: center;
     padding: 22px;
@@ -373,6 +372,7 @@ footer p {
 /* TABLET */
 
 @media(max-width: 900px) {
+
     .sidebar {
         width: 190px;
     }
@@ -394,6 +394,7 @@ footer p {
 /* MOBILE */
 
 @media(max-width: 600px) {
+
     .dashboard {
         display: block;
     }
@@ -514,7 +515,6 @@ footer p {
         {% else %}
 
             <a href="{{ url_for('login') }}">🔑 Login</a>
-
             <a href="{{ url_for('register') }}">📝 Register</a>
 
         {% endif %}
