@@ -1,103 +1,186 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Skill Gap Analysis</title>
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Skill Gap Analysis</title>
 
-    <style>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 30px;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        max-width: 750px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #667eea;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+    }
+
+    .card {
+        background: #f0f4ff;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+
+    .details {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+        line-height: 1.8;
+    }
+
+    strong {
+        color: #333;
+    }
+
+    .skill-list {
+        margin-top: 10px;
+    }
+
+    .skill-item {
+        background: white;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+    }
+
+    .next-btn {
+        display: block;
+        background: #667eea;
+        color: white;
+        padding: 14px;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-top: 25px;
+    }
+
+    .next-btn:hover {
+        background: #764ba2;
+    }
+
+    @media(max-width: 600px) {
         body {
-            font-family: Arial;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            padding: 30px;
+            padding: 12px;
         }
 
         .container {
-            background: white;
-            max-width: 750px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 15px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #667eea;
-        }
-
-        .card {
-            background: #f0f4ff;
             padding: 20px;
-            margin-top: 20px;
-            border-radius: 10px;
         }
+    }
+</style>
 
-        .details {
-            padding: 15px;
-            border-bottom: 1px solid #ddd;
-            line-height: 1.8;
-        }
+</head><body><div class="container"><h1>📊 AI Skill Gap Analysis</h1>
 
-        strong {
-            color: #333;
-        }
+<p class="subtitle">
+    Identify your existing skills and skills to improve
+</p>
 
-        .next-btn {
-            display: block;
-            background: #667eea;
-            color: white;
-            padding: 14px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 8px;
-            margin-top: 25px;
-        }
+{% if data %}
 
-        .next-btn:hover {
-            background: #764ba2;
-        }
-    </style>
-</head>
+    <div class="card">
 
-<body>
+        <div class="details">
+            <strong>Career Field:</strong>
 
-<div class="container">
+            <div>{{ data.career_field }}</div>
+        </div>
 
-    <h1>📊 Skill Gap Analysis</h1>
+        <div class="details">
 
-    {% if data %}
+            <strong>Existing Skills:</strong>
 
-        <div class="card">
+            <div class="skill-list">
 
-            <div class="details">
-                <strong>Career Field:</strong><br>
-                {{ data.career_field }}
-            </div>
+                {% if data.existing_skills %}
 
-            <div class="details">
-                <strong>Existing Skills:</strong><br>
-                {{ data.existing_skills }}
-            </div>
+                    {% for skill in data.existing_skills.split(',') %}
 
-            <div class="details">
-                <strong>Missing Skills:</strong><br>
-                {{ data.missing_skills }}
+                        {% if skill.strip() %}
+
+                            <div class="skill-item">
+                                ✓ {{ skill.strip() }}
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No existing skills available.</p>
+
+                {% endif %}
+
             </div>
 
         </div>
 
-    {% else %}
+        <div class="details">
 
-        <div class="card">
-            <h3>No Skill Gap Details Available!</h3>
-            <p>Please complete your career recommendation first.</p>
+            <strong>Missing Skills:</strong>
+
+            <div class="skill-list">
+
+                {% if data.missing_skills %}
+
+                    {% for skill in data.missing_skills.split(',') %}
+
+                        {% if skill.strip() %}
+
+                            <div class="skill-item">
+                                + {{ skill.strip() }}
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% else %}
+
+                    <p>No missing skills available.</p>
+
+                {% endif %}
+
+            </div>
+
         </div>
 
-    {% endif %}
+    </div>
 
-    <a href="/" class="next-btn">
-        ⬅ Back to Menu
-    </a>
+{% else %}
 
-</div>
+    <div class="card">
 
-</body>
+        <h3>No Skill Gap Details Available!</h3>
+
+        <p>Please complete your Skills Assessment first.</p>
+
+    </div>
+
+{% endif %}
+
+<a href="/" class="next-btn">
+    ⬅ Back to Menu
+</a>
+
+</div></body>
 </html>
