@@ -2,328 +2,213 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skills Assessment</title>
 
-<title>Skills Assessment</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-<style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 20px;
+        }
 
-* {
-    box-sizing: border-box;
-}
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    margin: 0;
-    padding: 15px;
-    min-height: 100vh;
-}
+        h1 {
+            text-align: center;
+            color: #333;
+        }
 
-.container {
-    background: white;
-    padding: 22px;
-    max-width: 1050px;
-    margin: 10px auto;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-}
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
 
-/* HEADING */
+        .education-box {
+            background: #eef1ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
 
-h1 {
-    text-align: center;
-    color: #667eea;
-    margin: 5px 0;
-    font-size: 27px;
-}
+        h2 {
+            color: #5b55c7;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
 
-.subtitle {
-    text-align: center;
-    color: #777;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
 
-/* COLUMNS */
+        .skill-card {
+            background: #f7f7ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
 
-.columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-}
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
 
-/* SKILL CARDS */
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
 
-.skill-card {
-    background: #f8f9ff;
-    padding: 18px;
-    border-radius: 13px;
-    border: 1px solid #e0e5ff;
-}
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: #6258d5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
 
-/* SECTION HEADING */
+        button:hover {
+            background: #493db5;
+        }
 
-h2 {
-    color: #667eea;
-    font-size: 19px;
-    border-bottom: 2px solid #dce3ff;
-    padding-bottom: 10px;
-    margin: 0 0 15px;
-}
+        @media(max-width: 600px) {
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
 
-/* LABEL */
-
-label {
-    display: block;
-    margin-top: 10px;
-    font-weight: bold;
-    font-size: 13px;
-    color: #444;
-}
-
-/* SMALL SELECT BOX */
-
-select {
-    width: 75%;
-    max-width: 240px;
-    padding: 5px 8px;
-    margin-top: 5px;
-    border: 1px solid #cbd2f5;
-    border-radius: 6px;
-    font-size: 12px;
-    height: 30px;
-    background: white;
-    outline: none;
-    cursor: pointer;
-}
-
-select:focus {
-    border: 1px solid #667eea;
-    box-shadow: 0 0 5px rgba(102,126,234,0.3);
-}
-
-/* BUTTON */
-
-button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 20px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    opacity: 0.9;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-    .columns {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .container {
-        padding: 15px;
-    }
-
-    select {
-        width: 85%;
-    }
-
-    h1 {
-        font-size: 23px;
-    }
-
-}
-
-</style>
-
+            .container {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>🎯 Skills Assessment</h1>
+    <h1>AI Skills Assessment</h1>
 
-<p class="subtitle">
-Evaluate your technical and personal skills
-</p>
+    <p class="subtitle">
+        Assess your skills and discover your strengths
+    </p>
 
-<form method="POST" action="/skills">
+    <div class="education-box">
 
-<div class="columns">
+        <h3>Education Details</h3>
 
-<!-- TECHNICAL SKILLS -->
+        <p><b>Course:</b> {{ course }}</p>
 
-<div class="skill-card">
+        <p><b>Department:</b> {{ department }}</p>
 
-<h2>💻 Technical Skills</h2>
+        <p>
+            AI has generated technical skills based on your
+            education details.
+        </p>
 
-<label>Python</label>
-<select name="python" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+    </div>
 
-<label>Java</label>
-<select name="java" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+    <form method="POST" action="{{ url_for('skills') }}">
 
-<label>C Programming</label>
-<select name="c_programming" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <!-- TECHNICAL SKILLS -->
 
-<label>HTML</label>
-<select name="html" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <h2>Technical Skills</h2>
 
-<label>CSS</label>
-<select name="css" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <p>Rate your knowledge in the following technical skills.</p>
 
-<label>JavaScript</label>
-<select name="javascript" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <div class="skill-grid">
 
-<label>SQL</label>
-<select name="sql" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+            {% for skill in technical_skills %}
 
-<label>MS Office</label>
-<select name="ms_office" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+            <div class="skill-card">
 
-</div>
+                <label>{{ skill }}</label>
+
+                <select name="technical_skill_{{ loop.index0 }}" required>
+
+                    <option value="">Select Your Level</option>
+
+                    <option value="No Knowledge">No Knowledge</option>
+
+                    <option value="Beginner">Beginner</option>
+
+                    <option value="Intermediate">Intermediate</option>
+
+                    <option value="Advanced">Advanced</option>
+
+                </select>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
 
 
-<!-- PERSONAL SKILLS -->
+        <!-- PERSONAL SKILLS -->
 
-<div class="skill-card">
+        <h2 style="margin-top:35px;">Personal Skills</h2>
 
-<h2>🤝 Personal Skills</h2>
+        <p>Rate your personal and professional skills.</p>
 
-<label>Communication</label>
-<select name="communication" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+        <div class="skill-grid">
 
-<label>Teamwork</label>
-<select name="teamwork" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+            {% for skill_name, field_name in personal_skills %}
 
-<label>Leadership</label>
-<select name="leadership" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+            <div class="skill-card">
 
-<label>Problem Solving</label>
-<select name="problem_solving" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+                <label>{{ skill_name }}</label>
 
-<label>Time Management</label>
-<select name="time_management" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+                <select name="{{ field_name }}" required>
 
-<label>Adaptability</label>
-<select name="adaptability" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+                    <option value="">Select Your Level</option>
 
-<label>Critical Thinking</label>
-<select name="critical_thinking" required>
-<option value="">Select Level</option>
-<option>No Knowledge</option>
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
+                    <option value="No Knowledge">No Knowledge</option>
 
-</div>
+                    <option value="Beginner">Beginner</option>
 
-</div>
+                    <option value="Intermediate">Intermediate</option>
 
-<button type="submit">
-Submit Skills →
-</button>
+                    <option value="Advanced">Advanced</option>
 
-</form>
+                </select>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button type="submit">
+            Submit Skills Assessment
+        </button>
+
+    </form>
 
 </div>
 
