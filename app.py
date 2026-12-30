@@ -5,6 +5,7 @@ import markdown
 import re 
 
 import os
+import json
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader
 from docx import Document
@@ -227,7 +228,7 @@ def education_details():
 
 
 # =====================================
-# SKILLS
+# AI BASED SKILLS ASSESSMENT
 # =====================================
 
 @app.route('/skills', methods=['GET', 'POST'])
@@ -236,41 +237,140 @@ def skills():
     if 'student_id' not in session:
         return redirect(url_for('login'))
 
-    if request.method == 'POST':
+    student_id = session['student_id']
 
-        skill_questions = {
-            'Python': ('python', 'Technical'),
-            'Java': ('java', 'Technical'),
-            'C Programming': ('c_programming', 'Technical'),
-            'HTML': ('html', 'Technical'),
-            'CSS': ('css', 'Technical'),
-            'JavaScript': ('javascript', 'Technical'),
-            'SQL': ('sql', 'Technical'),
-            'MS Office': ('ms_office', 'Technical'),
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
 
-            'Communication': ('communication', 'Personal'),
-            'Teamwork': ('teamwork', 'Personal'),
-            'Leadership': ('leadership', 'Personal'),
-            'Problem Solving': ('problem_solving', 'Personal'),
-            'Time Management': ('time_management', 'Personal'),
-            'Adaptability': ('adaptability', 'Personal'),
-            'Critical Thinking': ('critical_thinking', 'Personal')
-        }
+    try:
 
-        conn = get_db()
-        cursor = conn.cursor()
+        # Get student's education details
+        cursor.execute("""
+            SELECT course, department
+            FROM education
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
 
-        try:
-            student_id = session['student_id']
+        education = cursor.fetchone()
 
-            # Remove old skills for this student only
+        if not education:
+            flash("Please enter your Education Details first.")
+            return redirect(url_for('education'))
+
+        course = education['course'] or ''
+        department = education['department'] or ''
+
+        # Personal skills remain common for all departments
+        personal_skills = [
+            ('Communication', 'communication'),
+            ('Teamwork', 'teamwork'),
+            ('Leadership', 'leadership'),
+            ('Problem Solving', 'problem_solving'),
+            ('Time Management', 'time_management'),
+            ('Adaptability', 'adaptability'),
+            ('Critical Thinking', 'critical_thinking')
+        ]
+
+        # =====================================
+        # GENERATE TECHNICAL SKILLS USING GEMINI
+        # =====================================
+
+        def generate_technical_skills():
+
+            prompt = f"""
+            You are an expert academic and career skills assessment assistant.
+
+            Student Course: {course}
+            Student Department: {department}
+
+            Generate 10 important technical skills suitable for this
+            student's course and department.
+
+            Requirements:
+            1. Skills must be relevant to the student's department.
+            2. Include beginner to advanced technical subject skills.
+            3. Avoid unrelated computer skills.
+            4. Do not include personal skills.
+            5. Do not repeat skills.
+            6. Return only a valid JSON array of skill names.
+
+            Example format:
+            ["Python Programming", "Database Management",
+             "Web Development"]
+            """
+
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt
+            )
+
+            result = response.text.strip()
+
+            # Remove markdown code formatting if present
+            if result.startswith("```"):
+                result = result.replace("```json", "")
+                result = result.replace("```", "").strip()
+
+            skills_list = json.loads(result)
+
+            if isinstance(skills_list, dict):
+                skills_list = skills_list.get('skills', [])
+
+            # Keep only valid, unique skill names
+            cleaned_skills = []
+
+            for skill in skills_list:
+
+                if isinstance(skill, str):
+
+                    skill = skill.strip()
+
+                    if skill and skill not in cleaned_skills:
+                        cleaned_skills.append(skill)
+
+            return cleaned_skills[:10]
+
+        # =====================================
+        # POST - SAVE SKILLS
+        # =====================================
+
+        if request.method == 'POST':
+
+            technical_skills = session.get(
+                'assessment_technical_skills'
+            )
+
+            if not technical_skills:
+                technical_skills = generate_technical_skills()
+
             cursor.execute("""
                 DELETE FROM skills
                 WHERE student_id = %s
             """, (student_id,))
 
-            # Save latest assessment
-            for skill_name, (field_name, category) in skill_questions.items():
+            # Save technical skills
+            for index, skill_name in enumerate(technical_skills):
+
+                level = request.form.get(
+                    f'technical_skill_{index}'
+                )
+
+                if level:
+                    cursor.execute("""
+                        INSERT INTO skills
+                        (student_id, skill_name, skill_level, category)
+                        VALUES (%s, %s, %s, %s)
+                    """, (
+                        student_id,
+                        skill_name,
+                        level,
+                        'Technical'
+                    ))
+
+            # Save personal skills
+            for skill_name, field_name in personal_skills:
 
                 level = request.form.get(field_name)
 
@@ -283,25 +383,59 @@ def skills():
                         student_id,
                         skill_name,
                         level,
-                        category
+                        'Personal'
                     ))
 
             conn.commit()
 
-            flash("Skills Saved Successfully!")
+            session.pop('assessment_technical_skills', None)
+
+            flash("Skills Assessment Saved Successfully!")
 
             return redirect(url_for('skills_view'))
 
-        except Exception:
-            conn.rollback()
-            raise
+        # =====================================
+        # GET - GENERATE SKILLS
+        # =====================================
 
-        finally:
-            cursor.close()
-            conn.close()
+        try:
 
-    return render_template('skills.html')
+            technical_skills = generate_technical_skills()
 
+            if not technical_skills:
+                raise ValueError("No skills generated")
+
+        except Exception as e:
+
+            print("Gemini Skills Error:", e)
+
+            technical_skills = [
+                "Subject Knowledge",
+                "Technical Analysis",
+                "Research Skills",
+                "Problem Analysis",
+                "Practical Application",
+                "Project Development",
+                "Tools and Technology",
+                "Data Analysis"
+            ]
+
+            flash("AI skills could not be generated. Default skills are displayed.")
+
+        session['assessment_technical_skills'] = technical_skills
+
+        return render_template(
+            'skills.html',
+            technical_skills=technical_skills,
+            personal_skills=personal_skills,
+            course=course,
+            department=department
+        )
+
+    finally:
+
+        cursor.close()
+        conn.close()
 # =====================================
 # SKILLS VIEW
 # =====================================
@@ -334,7 +468,7 @@ def skills_view():
         conn.close()
 
 # =====================================
-# CAREER INTERESTS
+# AI CAREER INTERESTS
 # =====================================
 
 @app.route('/career-interests', methods=['GET', 'POST'])
@@ -343,21 +477,122 @@ def career_interests():
     if 'student_id' not in session:
         return redirect(url_for('login'))
 
-    if request.method == 'POST':
+    student_id = session['student_id']
 
-        conn = get_db()
-        cursor = conn.cursor()
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
 
-        try:
-            student_id = session['student_id']
+    try:
 
-            # Delete previous career interests
+        # GET EDUCATION DETAILS
+        cursor.execute("""
+            SELECT course, department
+            FROM education
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
+
+        education = cursor.fetchone()
+
+        if not education:
+            flash("Please complete Education Details first.")
+            return redirect(url_for('education'))
+
+        # GET STUDENT SKILLS
+        cursor.execute("""
+            SELECT skill_name, skill_level
+            FROM skills
+            WHERE student_id = %s
+        """, (student_id,))
+
+        skills_data = cursor.fetchall()
+
+        if not skills_data:
+            flash("Please complete Skills Assessment first.")
+            return redirect(url_for('skills'))
+
+        # GET SKILL GAP
+        cursor.execute("""
+            SELECT existing_skills, missing_skills
+            FROM skill_gaps
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
+
+        gap_data = cursor.fetchone()
+
+        existing_skills = (
+            gap_data['existing_skills'] if gap_data else ''
+        )
+
+        missing_skills = (
+            gap_data['missing_skills'] if gap_data else ''
+        )
+
+        # GENERATE CAREER SUGGESTIONS
+        prompt = f"""
+        You are an AI Career Guidance Expert.
+
+        Student Course: {education['course']}
+        Student Department: {education['department']}
+
+        Student Skills:
+        {skills_data}
+
+        Existing Skills:
+        {existing_skills}
+
+        Missing Skills:
+        {missing_skills}
+
+        Suggest suitable career fields and job roles
+        based on the student's education and skills.
+
+        Return only a valid JSON object:
+
+        {{
+            "career_fields": [
+                "Career Field 1",
+                "Career Field 2",
+                "Career Field 3"
+            ],
+            "job_roles": [
+                "Job Role 1",
+                "Job Role 2",
+                "Job Role 3"
+            ]
+        }}
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        result = response.text.strip()
+
+        if result.startswith("```"):
+            result = result.replace("```json", "")
+            result = result.replace("```", "").strip()
+
+        ai_data = json.loads(result)
+
+        career_fields = ai_data.get('career_fields', [])
+        job_roles = ai_data.get('job_roles', [])
+
+        if not career_fields or not job_roles:
+            raise ValueError("AI career suggestions unavailable")
+
+        # POST - SAVE CAREER INTERESTS
+        if request.method == 'POST':
+
             cursor.execute("""
                 DELETE FROM career_interests
                 WHERE student_id = %s
             """, (student_id,))
 
-            # Save latest career interests
             cursor.execute("""
                 INSERT INTO career_interests
                 (student_id, career_field, job_role,
@@ -378,15 +613,27 @@ def career_interests():
 
             return redirect(url_for('career_interests_view'))
 
-        except Exception:
-            conn.rollback()
-            raise
+        return render_template(
+            'career_interests.html',
+            career_fields=career_fields,
+            job_roles=job_roles,
+            education=education
+        )
 
-        finally:
-            cursor.close()
-            conn.close()
+    except Exception as e:
 
-    return render_template('career_interests.html')
+        conn.rollback()
+
+        print("Career Interests Error:", e)
+
+        flash("Unable to generate AI Career Suggestions. Please try again.")
+
+        return redirect(url_for('skills_view'))
+
+    finally:
+
+        cursor.close()
+        conn.close()
 # =====================================
 # CAREER INTERESTS VIEW
 # =====================================
@@ -434,7 +681,25 @@ def recommendation():
 
         student_id = session['student_id']
 
-        # 1. SKILLS ASSESSMENT
+        # 1. EDUCATION DETAILS
+
+        cursor.execute("""
+            SELECT course, department
+            FROM education
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
+
+        education = cursor.fetchone()
+
+        if not education:
+            return "Please complete Education Details first."
+
+        course = education.get('course') or 'Not Specified'
+        department = education.get('department') or 'Not Specified'
+
+        # 2. SKILLS ASSESSMENT
 
         cursor.execute("""
             SELECT skill_name, skill_level
@@ -444,8 +709,7 @@ def recommendation():
 
         skills = cursor.fetchall()
 
-
-        # 2. SKILL GAP ANALYSIS
+        # 3. SKILL GAP ANALYSIS
 
         cursor.execute("""
             SELECT id, career_field, existing_skills, missing_skills
@@ -474,8 +738,7 @@ def recommendation():
             skill_gap['existing_skills'] = ', '.join(existing)
             skill_gap['missing_skills'] = ', '.join(missing)
 
-
-        # 3. CAREER INTERESTS
+        # 4. CAREER INTERESTS
 
         cursor.execute("""
             SELECT career_field, job_role, work_preference,
@@ -488,7 +751,6 @@ def recommendation():
 
         interests = cursor.fetchone()
 
-
         # CHECK STUDENT DATA
 
         if not skills:
@@ -500,7 +762,6 @@ def recommendation():
         if not interests:
             return "Please complete Career Interests first."
 
-
         # SELECTED CAREER
 
         selected_career = interests['career_field']
@@ -509,42 +770,27 @@ def recommendation():
             interests.get('job_role') or 'Not Specified'
         )
 
-
-        # 4. LEARNING RESOURCES
+        # 5. LEARNING RESOURCES
 
         resource_map = {
 
             'python': 'https://docs.python.org/3/tutorial/',
             'java': 'https://dev.java/learn/',
             'c programming': 'https://www.learn-c.org/',
-
             'html': 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content',
-
             'css': 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics',
-
             'javascript': 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',
-
             'sql': 'https://www.sqlbolt.com/',
-
             'mysql': 'https://dev.mysql.com/doc/',
-
             'flask': 'https://flask.palletsprojects.com/en/stable/tutorial/',
-
             'git': 'https://git-scm.com/doc/',
-
             'communication': 'https://www.coursera.org/search?query=communication%20skills',
-
             'teamwork': 'https://www.coursera.org/search?query=teamwork',
-
             'leadership': 'https://www.coursera.org/search?query=leadership',
-
             'problem solving': 'https://www.coursera.org/search?query=problem%20solving',
-
             'time management': 'https://www.coursera.org/search?query=time%20management',
-
             'adaptability': 'https://www.coursera.org/search?query=adaptability'
         }
-
 
         learning_links = []
 
@@ -565,12 +811,16 @@ def recommendation():
                         'url': link
                     })
 
-
-        # 5. GEMINI AI PROMPT
+        # 6. GEMINI AI PROMPT
 
         prompt = f"""
 
 You are an expert AI Career Recommendation Assistant.
+
+STUDENT EDUCATION DETAILS:
+
+Course: {course}
+Department: {department}
 
 STUDENT SELECTED CAREER FIELD:
 {selected_career}
@@ -589,13 +839,14 @@ CAREER INTERESTS:
 
 IMPORTANT RULES:
 
-1. Recommend careers only related to {selected_career}.
-2. Do not recommend unrelated career fields.
+1. Consider the student's Course and Department.
+2. Recommend careers only related to the selected Career Field.
 3. Consider the selected Job Role.
 4. Analyse existing and missing skills.
 5. Evaluate career suitability.
 6. Do not change the selected Career Field.
 7. Recommend suitable job roles within the selected field.
+8. Consider the student's education background.
 
 FIRST LINE:
 
@@ -614,7 +865,8 @@ Then include:
 
 ADDITIONAL RULES:
 
-- Analyse all three modules.
+- Analyse Education Details, Skills Assessment,
+  Skill Gap Analysis and Career Interests.
 - Do not repeat skills.
 - Do not invent student information.
 - Give realistic recommendations.
@@ -626,11 +878,9 @@ ADDITIONAL RULES:
 
 """
 
-
-        # 6. GEMINI AI WITH ERROR HANDLING
+        # 7. GEMINI AI
 
         ai_recommendation = ""
-
         ai_error = None
 
         try:
@@ -645,7 +895,6 @@ ADDITIONAL RULES:
             ).strip()
 
             if not ai_recommendation:
-
                 raise ValueError(
                     "Gemini returned an empty response."
                 )
@@ -661,36 +910,26 @@ PRIMARY_CAREER: {selected_job_role}
 
 AI Recommendation Service is temporarily unavailable.
 
-Your student information has been successfully retrieved.
-
+Selected Course: {course}
+Selected Department: {department}
 Selected Career Field: {selected_career}
-
 Selected Job Role: {selected_job_role}
 
-Please try generating the AI recommendation again later.
+Please try again later.
 """
 
-
-        # 7. RENDER RECOMMENDATION PAGE
+        # 8. RENDER RECOMMENDATION PAGE
 
         return render_template(
-
             'recommendation.html',
-
+            education=education,
             ai_recommendation=ai_recommendation,
-
             skills=skills,
-
             skill_gap=skill_gap,
-
             interests=interests,
-
             learning_links=learning_links,
-
             ai_error=ai_error
-
         )
-
 
     except Exception as e:
 
@@ -698,14 +937,12 @@ Please try generating the AI recommendation again later.
 
         return "Recommendation Error: " + str(e)
 
-
     finally:
 
         cursor.close()
-
         conn.close()
 # =====================================
-# SKILL GAP ANALYSIS
+# AI SKILL GAP ANALYSIS
 # =====================================
 
 @app.route('/skill-gap')
@@ -714,69 +951,178 @@ def skill_gap():
     if 'student_id' not in session:
         return redirect(url_for('login'))
 
+    student_id = session['student_id']
+
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
 
     try:
-        student_id = session['student_id']
 
-        # Get Skill Gap Details
+        # Get Education Details
         cursor.execute("""
-            SELECT *
-            FROM skill_gaps
+            SELECT course, department
+            FROM education
             WHERE student_id = %s
             ORDER BY id DESC
             LIMIT 1
         """, (student_id,))
 
-        data = cursor.fetchone()
+        education = cursor.fetchone()
 
-        if data:
+        if not education:
+            flash("Please complete Education Details first.")
+            return redirect(url_for('education'))
 
-            # Get Career Field from Career Interests
-            cursor.execute("""
-                SELECT career_field
-                FROM career_interests
-                WHERE student_id = %s
-                ORDER BY id DESC
-                LIMIT 1
-            """, (student_id,))
+        course = education['course']
+        department = education['department']
 
-            interests = cursor.fetchone()
+        # Get Student Skills
+        cursor.execute("""
+            SELECT skill_name, skill_level, category
+            FROM skills
+            WHERE student_id = %s
+        """, (student_id,))
 
-            if interests:
-                data['career_field'] = interests['career_field']
-            else:
-                data['career_field'] = 'Not Available'
+        student_skills = cursor.fetchall()
 
-            # Remove duplicate Existing Skills
-            existing = [
-                x.strip()
-                for x in (data.get('existing_skills') or '').split(',')
-                if x.strip()
-            ]
+        if not student_skills:
+            flash("Please complete Skills Assessment first.")
+            return redirect(url_for('skills'))
 
-            data['existing_skills'] = ', '.join(
-                dict.fromkeys(existing)
+        # Get Career Interest if available
+        cursor.execute("""
+            SELECT career_field, job_role
+            FROM career_interests
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
+
+        interests = cursor.fetchone()
+
+        career_field = interests['career_field'] if interests else "Not Selected"
+        job_role = interests['job_role'] if interests else "Not Selected"
+
+        # Prepare Skill Information
+        skill_details = []
+
+        for skill in student_skills:
+            skill_details.append(
+                f"{skill['skill_name']}: {skill['skill_level']} "
+                f"({skill['category']})"
             )
 
-            # Remove duplicate Missing Skills
-            missing = [
-                x.strip()
-                for x in (data.get('missing_skills') or '').split(',')
-                if x.strip()
-            ]
+        # Existing Skills
+        existing_skills = [
+            skill['skill_name']
+            for skill in student_skills
+            if skill['skill_level'] != 'No Knowledge'
+        ]
 
-            data['missing_skills'] = ', '.join(
-                dict.fromkeys(missing)
-            )
+        # =====================================
+        # GEMINI AI SKILL GAP GENERATION
+        # =====================================
+
+        prompt = f"""
+        You are an AI Career Skill Gap Analysis Expert.
+
+        Student Course: {course}
+        Student Department: {department}
+
+        Career Field: {career_field}
+        Desired Job Role: {job_role}
+
+        Student Skills and Levels:
+        {', '.join(skill_details)}
+
+        Analyze the student's skills based on their
+        course, department and career goal.
+
+        Identify:
+        1. Skills the student already knows.
+        2. Important missing skills.
+        3. Skills that need improvement.
+
+        Return ONLY valid JSON in this format:
+
+        {{
+            "missing_skills": [
+                "Skill 1",
+                "Skill 2",
+                "Skill 3"
+            ]
+        }}
+
+        Recommend relevant skills only.
+        Do not repeat existing skills unnecessarily.
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        result = response.text.strip()
+
+        if result.startswith("```"):
+            result = result.replace("```json", "")
+            result = result.replace("```", "").strip()
+
+        ai_data = json.loads(result)
+
+        missing_skills = ai_data.get('missing_skills', [])
+
+        if not isinstance(missing_skills, list):
+            raise ValueError("Invalid AI skill gap response")
+
+        missing_skills = list(dict.fromkeys(
+            skill.strip()
+            for skill in missing_skills
+            if isinstance(skill, str) and skill.strip()
+        ))
+
+        existing_text = ', '.join(existing_skills)
+        missing_text = ', '.join(missing_skills)
+
+        # =====================================
+        # SAVE SKILL GAP IN DATABASE
+        # =====================================
+
+        cursor.execute("""
+            INSERT INTO skill_gaps
+            (student_id, existing_skills, missing_skills)
+            VALUES (%s, %s, %s)
+        """, (
+            student_id,
+            existing_text,
+            missing_text
+        ))
+
+        conn.commit()
+
+        data = {
+            'existing_skills': existing_text,
+            'missing_skills': missing_text,
+            'career_field': career_field
+        }
 
         return render_template(
             'skill_gap.html',
             data=data
         )
 
+    except Exception as e:
+
+        conn.rollback()
+
+        print("Skill Gap Error:", e)
+
+        flash("Unable to generate Skill Gap. Please try again.")
+
+        return redirect(url_for('skills_view'))
+
     finally:
+
         cursor.close()
         conn.close()
 # =====================================
@@ -803,7 +1149,25 @@ def learning_roadmap():
         learning_resources = []
 
         # =====================================
-        # 1. SKILLS ASSESSMENT
+        # 1. EDUCATION DETAILS
+        # =====================================
+
+        cursor.execute("""
+            SELECT course, department
+            FROM education
+            WHERE student_id = %s
+            ORDER BY id DESC
+            LIMIT 1
+        """, (student_id,))
+
+        education = cursor.fetchone()
+
+        if not education:
+            flash("Please complete Education Details.")
+            return redirect(url_for('home'))
+
+        # =====================================
+        # 2. SKILLS ASSESSMENT
         # =====================================
 
         cursor.execute("""
@@ -815,7 +1179,7 @@ def learning_roadmap():
         skills = cursor.fetchall()
 
         # =====================================
-        # 2. SKILL GAP ANALYSIS
+        # 3. SKILL GAP ANALYSIS
         # =====================================
 
         cursor.execute("""
@@ -829,11 +1193,12 @@ def learning_roadmap():
         skill_gap = cursor.fetchone()
 
         # =====================================
-        # 3. CAREER INTERESTS
+        # 4. CAREER INTERESTS
         # =====================================
 
         cursor.execute("""
-            SELECT career_field, job_role, career_goal
+            SELECT career_field, job_role, career_goal,
+                   work_preference, expected_salary
             FROM career_interests
             WHERE student_id = %s
             ORDER BY id DESC
@@ -843,7 +1208,7 @@ def learning_roadmap():
         interests = cursor.fetchone()
 
         # =====================================
-        # 4. CHECK ALL MODULES
+        # 5. CHECK ALL MODULES
         # =====================================
 
         if not skills or not skill_gap or not interests:
@@ -852,9 +1217,10 @@ def learning_roadmap():
 
             return redirect(url_for('home'))
 
-        # Career Interests is the main target
+        course = education.get('course') or 'Not Specified'
+        department = education.get('department') or 'Not Specified'
 
-        selected_career = interests['career_field']
+        selected_career = interests.get('career_field') or 'Not Specified'
 
         selected_job_role = (
             interests.get('job_role') or 'Not Specified'
@@ -863,33 +1229,39 @@ def learning_roadmap():
         recommended_career = selected_career
 
         # =====================================
-        # 5. GENERATE ROADMAP USING GEMINI
+        # 6. GEMINI AI LEARNING ROADMAP
         # =====================================
 
         if request.method == 'POST':
 
             prompt = f"""
+
 You are an expert AI Career Guidance Assistant.
 
-Generate a personalized Learning Roadmap.
+Generate a personalized Learning Roadmap for the student.
 
-MODULE 1 - SKILLS ASSESSMENT:
+MODULE 1 - EDUCATION DETAILS:
+
+Course: {course}
+Department: {department}
+
+MODULE 2 - SKILLS ASSESSMENT:
 
 Student Skills:
 {skills}
 
-MODULE 2 - SKILL GAP ANALYSIS:
+MODULE 3 - SKILL GAP ANALYSIS:
 
 Career Field:
-{skill_gap['career_field']}
+{skill_gap.get('career_field')}
 
 Existing Skills:
-{skill_gap['existing_skills']}
+{skill_gap.get('existing_skills')}
 
 Missing Skills:
-{skill_gap['missing_skills']}
+{skill_gap.get('missing_skills')}
 
-MODULE 3 - CAREER INTERESTS:
+MODULE 4 - CAREER INTERESTS:
 
 Selected Career Field:
 {selected_career}
@@ -898,27 +1270,38 @@ Selected Job Role:
 {selected_job_role}
 
 Career Goal:
-{interests['career_goal']}
+{interests.get('career_goal')}
 
-MODULE 4 - AI CAREER RECOMMENDATION ANALYSIS:
+Work Preference:
+{interests.get('work_preference')}
 
-Analyse the student's skills, skill gaps and career interests.
-Identify suitable job roles within the selected career field.
+Expected Salary:
+{interests.get('expected_salary')}
+
+MODULE 5 - AI CAREER RECOMMENDATION:
+
+Primary Career Field:
+{selected_career}
+
+Recommended Job Role:
+{selected_job_role}
 
 IMPORTANT RULES:
 
-1. Give priority to the latest Career Interests.
-2. Selected Career Field: {selected_career}
-3. Selected Job Role: {selected_job_role}
-4. Do not use previously selected career fields.
-5. Do not recommend unrelated careers.
-6. Analyse existing skills.
-7. Analyse missing skills.
-8. Include skills that the student needs to improve.
-9. Generate a roadmap specifically for the selected career.
+1. Consider the student's Course and Department.
+2. Give priority to the selected Career Field.
+3. Focus on the selected Job Role.
+4. Analyse the student's existing skills.
+5. Analyse missing skills.
+6. Include skills that need improvement.
+7. Generate a roadmap specifically for the selected job role.
+8. Do not recommend unrelated careers.
+9. Do not change the selected career field.
 10. Use simple English.
 11. Give practical learning guidance.
 12. Do not invent student information.
+13. Do not generate a generic roadmap.
+14. Organize learning in a progressive order.
 
 Use EXACTLY these five headings:
 
@@ -931,6 +1314,7 @@ Use EXACTLY these five headings:
 Use Markdown headings.
 
 Do not include Practical Projects as a separate section.
+
 """
 
             response = client.models.generate_content(
@@ -947,7 +1331,7 @@ Do not include Practical Projects as a separate section.
                 return redirect(url_for('learning_roadmap'))
 
             # =====================================
-            # 6. SAVE NEW ROADMAP
+            # 7. SAVE NEW ROADMAP
             # =====================================
 
             cursor.execute("""
@@ -963,7 +1347,7 @@ Do not include Practical Projects as a separate section.
             conn.commit()
 
         # =====================================
-        # 7. GET ROADMAP FOR CURRENT CAREER ONLY
+        # 8. GET ROADMAP FOR CURRENT CAREER
         # =====================================
 
         cursor.execute("""
@@ -987,10 +1371,12 @@ Do not include Practical Projects as a separate section.
             recommended_career = selected_career
 
         # =====================================
-        # 8. DYNAMIC LEARNING RESOURCES
+        # 9. DYNAMIC LEARNING RESOURCES
         # =====================================
 
-        career = selected_career.lower()
+        career = (
+            selected_career + " " + selected_job_role
+        ).lower()
 
         if "data" in career or "analyst" in career:
 
@@ -1071,7 +1457,7 @@ Do not include Practical Projects as a separate section.
             })
 
         # =====================================
-        # 9. SPLIT INTO FIVE SECTIONS
+        # 10. SPLIT INTO FIVE SECTIONS
         # =====================================
 
         section_titles = [
@@ -1150,14 +1536,16 @@ Do not include Practical Projects as a separate section.
             save_section()
 
         # =====================================
-        # 10. DISPLAY LEARNING ROADMAP
+        # 11. DISPLAY LEARNING ROADMAP
         # =====================================
 
         return render_template(
             'learning_roadmap.html',
+            education=education,
             roadmap_content=roadmap_content,
             roadmap_sections=roadmap_sections,
             recommended_career=recommended_career,
+            selected_job_role=selected_job_role,
             learning_resources=learning_resources
         )
 
@@ -1179,8 +1567,6 @@ Do not include Practical Projects as a separate section.
 
         if conn:
             conn.close()
-
-   
 # =====================================
 # RESUME ANALYSIS
 # =====================================
