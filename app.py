@@ -956,9 +956,16 @@ def skill_gap():
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
 
+    data = {
+        'existing_skills': '',
+        'missing_skills': '',
+        'career_field': 'Not Selected'
+    }
+
     try:
 
-        # Get Education Details
+        # 1. GET EDUCATION DETAILS
+
         cursor.execute("""
             SELECT course, department
             FROM education
@@ -976,7 +983,8 @@ def skill_gap():
         course = education['course']
         department = education['department']
 
-        # Get Student Skills
+        # 2. GET STUDENT SKILLS
+
         cursor.execute("""
             SELECT skill_name, skill_level, category
             FROM skills
@@ -989,7 +997,8 @@ def skill_gap():
             flash("Please complete Skills Assessment first.")
             return redirect(url_for('skills'))
 
-        # Get Career Interest if available
+        # 3. GET CAREER INTERESTS
+
         cursor.execute("""
             SELECT career_field, job_role
             FROM career_interests
@@ -1003,25 +1012,30 @@ def skill_gap():
         career_field = interests['career_field'] if interests else "Not Selected"
         job_role = interests['job_role'] if interests else "Not Selected"
 
-        # Prepare Skill Information
+        # 4. PREPARE SKILLS
+
         skill_details = []
 
         for skill in student_skills:
+
             skill_details.append(
-                f"{skill['skill_name']}: {skill['skill_level']} "
+                f"{skill['skill_name']}: "
+                f"{skill['skill_level']} "
                 f"({skill['category']})"
             )
 
-        # Existing Skills
         existing_skills = [
             skill['skill_name']
             for skill in student_skills
             if skill['skill_level'] != 'No Knowledge'
         ]
 
-        # =====================================
-        # GEMINI AI SKILL GAP GENERATION
-        # =====================================
+        existing_text = ', '.join(existing_skills)
+
+        data['existing_skills'] = existing_text
+        data['career_field'] = career_field
+
+        # 5. GEMINI AI ANALYSIS
 
         prompt = f"""
         You are an AI Career Skill Gap Analysis Expert.
@@ -1032,18 +1046,19 @@ def skill_gap():
         Career Field: {career_field}
         Desired Job Role: {job_role}
 
-        Student Skills and Levels:
+        Student Skills:
         {', '.join(skill_details)}
 
-        Analyze the student's skills based on their
-        course, department and career goal.
+        Analyze the student's skills based on
+        education, department and career goal.
 
-        Identify:
-        1. Skills the student already knows.
-        2. Important missing skills.
-        3. Skills that need improvement.
+        Identify important missing skills.
 
-        Return ONLY valid JSON in this format:
+        Recommend only relevant skills.
+
+        Do not repeat skills already known by the student.
+
+        Return ONLY valid JSON:
 
         {{
             "missing_skills": [
@@ -1052,9 +1067,6 @@ def skill_gap():
                 "Skill 3"
             ]
         }}
-
-        Recommend relevant skills only.
-        Do not repeat existing skills unnecessarily.
         """
 
         response = client.models.generate_content(
@@ -1064,16 +1076,17 @@ def skill_gap():
 
         result = response.text.strip()
 
-        if result.startswith("```"):
-            result = result.replace("```json", "")
-            result = result.replace("```", "").strip()
+        # Remove Markdown formatting if present
+
+        if "{" in result and "}" in result:
+            result = result[result.find("{"):result.rfind("}") + 1]
 
         ai_data = json.loads(result)
 
         missing_skills = ai_data.get('missing_skills', [])
 
         if not isinstance(missing_skills, list):
-            raise ValueError("Invalid AI skill gap response")
+            raise ValueError("Invalid AI response")
 
         missing_skills = list(dict.fromkeys(
             skill.strip()
@@ -1081,12 +1094,16 @@ def skill_gap():
             if isinstance(skill, str) and skill.strip()
         ))
 
-        existing_text = ', '.join(existing_skills)
         missing_text = ', '.join(missing_skills)
 
-        # =====================================
-        # SAVE SKILL GAP IN DATABASE
-        # =====================================
+        data['missing_skills'] = missing_text
+
+        # 6. SAVE SKILL GAP
+
+        cursor.execute("""
+            DELETE FROM skill_gaps
+            WHERE student_id = %s
+        """, (student_id,))
 
         cursor.execute("""
             INSERT INTO skill_gaps
@@ -1100,12 +1117,6 @@ def skill_gap():
 
         conn.commit()
 
-        data = {
-            'existing_skills': existing_text,
-            'missing_skills': missing_text,
-            'career_field': career_field
-        }
-
         return render_template(
             'skill_gap.html',
             data=data
@@ -1117,9 +1128,13 @@ def skill_gap():
 
         print("Skill Gap Error:", e)
 
-        flash("Unable to generate Skill Gap. Please try again.")
+        flash("Skill Gap Analysis could not be generated. Please try again.")
 
-        return redirect(url_for('skills_view'))
+        # Stay on Skill Gap Analysis page
+        return render_template(
+            'skill_gap.html',
+            data=data
+        )
 
     finally:
 
