@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{% block title %}AI Career Navigator{% endblock %}</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #08152F, #101D42, #211747);
+        background-size: 300% 300%;
+        animation: backgroundMove 15s ease infinite;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    @keyframes backgroundMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .base-background {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .glow {
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.35;
+        animation: glowMove 12s ease-in-out infinite alternate;
+    }
+
+    .glow-one {
+        background: #315BDB;
+        top: 10%;
+        left: -100px;
+    }
+
+    .glow-two {
+        background: #764BA2;
+        right: -100px;
+        bottom: 10%;
+        animation-delay: 3s;
+    }
+
+    @keyframes glowMove {
+        from { transform: translate(0, 0); }
+        to { transform: translate(100px, -60px); }
+    }
+
+    .particle {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        background: #A5B4FC;
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: particleFloat 10s ease-in-out infinite;
+    }
+
+    .particle:nth-child(3) {
+        top: 20%;
+        left: 15%;
+    }
+
+    .particle:nth-child(4) {
+        top: 60%;
+        left: 80%;
+        animation-delay: 2s;
+    }
+
+    .particle:nth-child(5) {
+        top: 85%;
+        left: 40%;
+        animation-delay: 4s;
+    }
+
+    .particle:nth-child(6) {
+        top: 35%;
+        left: 65%;
+        animation-delay: 1s;
+    }
+
+    @keyframes particleFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-70px); }
+    }
+
+    .base-content {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        animation: pageFade 0.7s ease;
+    }
+
+    @keyframes pageFade {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        transition: 0.3s ease;
+    }
+
+    button, a {
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+        .glow {
+            width: 180px;
+            height: 180px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
+
+{% block extra_css %}{% endblock %}
+
+</head><body><div class="base-background">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<div class="base-content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
