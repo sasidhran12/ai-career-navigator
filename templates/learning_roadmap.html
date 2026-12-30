@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -25,8 +26,6 @@ body {
     margin: auto;
 }
 
-/* HEADER */
-
 .header {
     background: linear-gradient(120deg,#123c82,#287be0);
     color: white;
@@ -34,7 +33,6 @@ body {
     border-radius: 16px;
     text-align: center;
     margin-bottom: 18px;
-    box-shadow: 0 5px 15px #00000020;
 }
 
 .header h1 {
@@ -45,7 +43,26 @@ body {
 .header p {
     font-size: 14px;
     line-height: 1.5;
-    margin: 5px;
+}
+
+/* EDUCATION DETAILS */
+
+.education {
+    background: white;
+    padding: 17px 22px;
+    border-radius: 13px;
+    border-left: 6px solid #19a66a;
+    margin-bottom: 18px;
+}
+
+.education h2 {
+    color: #173b70;
+    margin-top: 0;
+}
+
+.education p {
+    color: #444;
+    line-height: 1.6;
 }
 
 /* CAREER BOX */
@@ -56,7 +73,6 @@ body {
     border-radius: 13px;
     border-left: 6px solid #1769db;
     margin-bottom: 18px;
-    box-shadow: 0 5px 15px #00000012;
 }
 
 .career h2 {
@@ -75,14 +91,13 @@ body {
     margin: 5px 0;
 }
 
-/* PERSONALIZED SECTIONS */
+/* ROADMAP SECTIONS */
 
 .section-card {
     background: white;
     padding: 18px;
     border-radius: 13px;
     margin-bottom: 15px;
-    box-shadow: 0 5px 15px #00000012;
     line-height: 1.7;
 }
 
@@ -100,10 +115,6 @@ body {
     overflow-wrap: anywhere;
 }
 
-.section-content p {
-    margin-bottom: 8px;
-}
-
 .section-content ul,
 .section-content ol {
     padding-left: 23px;
@@ -112,8 +123,6 @@ body {
 .section-content li {
     margin-bottom: 5px;
 }
-
-/* SECTION COLORS */
 
 .section-card.color-1 {
     border-left: 6px solid #19a66a;
@@ -142,12 +151,9 @@ body {
     padding: 18px;
     border-radius: 18px;
     margin-top: 20px;
-
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 13px;
-
-    box-shadow: 0 5px 15px #00000012;
 }
 
 .resources h2 {
@@ -162,56 +168,30 @@ body {
     grid-column: 1 / -1;
     text-align: center;
     color: #52617b;
-    font-size: 14px;
-    margin: 0 0 8px;
 }
-
-/* RESOURCE CARD */
 
 .resource-card {
     display: flex;
     align-items: center;
     gap: 12px;
-
     background: white;
     border: 1px solid #ccdcff;
     border-radius: 14px;
-
     padding: 15px;
-    margin: 0;
-
     min-height: 120px;
-
-    box-shadow: 0 3px 10px #00000008;
-
-    transition: 0.3s;
 }
-
-.resource-card:hover {
-    transform: translateY(-3px);
-    border-color: #1769db;
-    box-shadow: 0 5px 15px #1769db20;
-}
-
-/* LEFT ICON */
 
 .resource-icon {
     width: 55px;
     height: 55px;
     min-width: 55px;
-
     border-radius: 50%;
-
     background: linear-gradient(135deg,#d8e9ff,#eaf2ff);
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 27px;
 }
-
-/* DETAILS */
 
 .resource-details {
     flex: 1;
@@ -224,8 +204,6 @@ body {
     margin: 0 0 12px;
 }
 
-/* BUTTONS */
-
 .resource-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -233,44 +211,24 @@ body {
 }
 
 .resource-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-
+    display: inline-block;
     padding: 9px 12px;
-
     border-radius: 9px;
-
     color: white;
     text-decoration: none;
-
     font-size: 13px;
     font-weight: bold;
-
-    transition: 0.3s;
 }
 
 .tamil {
-    background: linear-gradient(120deg,#ff0750,#ed174c);
+    background: #ed174c;
 }
 
 .english {
-    background: linear-gradient(120deg,#0788ff,#0871e9);
+    background: #0871e9;
 }
 
-.resource-link:hover {
-    opacity: 0.85;
-    transform: scale(1.03);
-}
-
-/* RIGHT BADGE */
-
-.resource-badge {
-    display: none;
-}
-
-/* GENERATE BUTTON */
+/* BUTTONS */
 
 .generate-btn,
 .next-btn {
@@ -278,19 +236,14 @@ body {
     width: 100%;
     padding: 13px;
     margin-top: 17px;
-
     border: none;
     border-radius: 9px;
-
     background: #1769db;
     color: white;
-
     text-align: center;
     text-decoration: none;
-
     font-size: 15px;
     font-weight: bold;
-
     cursor: pointer;
 }
 
@@ -307,28 +260,21 @@ body {
     text-align: center;
     border-radius: 15px;
     margin-bottom: 20px;
-    box-shadow: 0 5px 15px #00000012;
 }
 
 .empty h2 {
     color: #1769db;
 }
 
-/* TABLET */
+/* MOBILE */
 
 @media(max-width:850px) {
 
     .resources {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .resource-card {
-        flex-wrap: wrap;
+        grid-template-columns: 1fr;
     }
 
 }
-
-/* MOBILE */
 
 @media(max-width:600px) {
 
@@ -336,22 +282,11 @@ body {
         padding: 10px;
     }
 
-    .header {
-        padding: 17px;
-    }
-
     .header h1 {
         font-size: 23px;
     }
 
-    .resources {
-        grid-template-columns: 1fr;
-        padding: 12px;
-    }
-
     .resource-card {
-        min-height: 105px;
-        flex-wrap: nowrap;
         padding: 12px;
     }
 
@@ -363,12 +298,7 @@ body {
     }
 
     .resource-details h3 {
-        font-size: 17px;
-        margin-bottom: 9px;
-    }
-
-    .resource-buttons {
-        gap: 6px;
+        font-size: 16px;
     }
 
     .resource-link {
@@ -399,6 +329,29 @@ body {
     </div>
 
 
+    <!-- EDUCATION DETAILS -->
+
+    <div class="education">
+
+        <h2>🎓 Education Details</h2>
+
+        {% if education %}
+
+            <p>
+                <strong>Course:</strong>
+                {{ education.course }}
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                {{ education.department }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
     <!-- RECOMMENDED CAREER -->
 
     <div class="career">
@@ -407,112 +360,112 @@ body {
 
         <h3>{{ recommended_career }}</h3>
 
-        <p>Duration: 6 Months</p>
+        <p>
+            <strong>Selected Job Role:</strong>
+            {{ selected_job_role }}
+        </p>
+
+        <p>
+            Duration: 6 Months
+        </p>
 
     </div>
 
 
     {% if not roadmap_content %}
 
-    <!-- EMPTY MESSAGE -->
+        <div class="empty">
 
-    <div class="empty">
+            <h2>🚀 Ready to Start Learning?</h2>
 
-        <h2>🚀 Ready to Start Learning?</h2>
-
-        <p>
-            Gemini AI will analyse your Skills Assessment,
-            Skill Gap Analysis and Career Interests
-            to generate your personalized learning roadmap.
-        </p>
-
-    </div>
-
-    {% else %}
-
-    <!-- PERSONALIZED LEARNING PLAN -->
-
-    <h2 style="color:#173b70;">
-        📚 Your Personalized Learning Plan
-    </h2>
-
-    {% for section in roadmap_sections %}
-
-    <div class="section-card color-{{ loop.index }}">
-
-        <h2>{{ section.title }}</h2>
-
-        <div class="section-content">
-
-            {{ section.content | safe }}
+            <p>
+                Gemini AI will analyse your Education Details,
+                Skills Assessment, Skill Gap Analysis and
+                Career Interests to generate your personalized
+                learning roadmap.
+            </p>
 
         </div>
 
-    </div>
+    {% else %}
 
-    {% endfor %}
+        <h2 style="color:#173b70;">
+            📚 Your Personalized Learning Plan
+        </h2>
 
+        {% for section in roadmap_sections %}
 
-    <!-- LEARNING RESOURCES -->
+            <div class="section-card color-{{ loop.index }}">
 
-    <div class="resources">
+                <h2>{{ section.title }}</h2>
 
-        <h2>📚 Learning Resources</h2>
+                <div class="section-content">
 
-        <p>
-            Learn your career skills through Tamil and English tutorials.
-        </p>
-
-        {% for resource in learning_resources %}
-
-        <div class="resource-card">
-
-            <!-- ICON -->
-
-            <div class="resource-icon">
-                💻
-            </div>
-
-            <!-- TOPIC -->
-
-            <div class="resource-details">
-
-                <h3>{{ resource.topic }}</h3>
-
-                <div class="resource-buttons">
-
-                    <a href="{{ resource.tamil_link }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="resource-link tamil">
-
-                        ▶ Tamil YouTube
-
-                    </a>
-
-                    <a href="{{ resource.english_link }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="resource-link english">
-
-                        ▶ English YouTube
-
-                    </a>
+                    {{ section.content | safe }}
 
                 </div>
 
             </div>
 
-        </div>
-
         {% endfor %}
 
-    </div>
+
+        <!-- LEARNING RESOURCES -->
+
+        <div class="resources">
+
+            <h2>📚 Learning Resources</h2>
+
+            <p>
+                Learn your career skills through Tamil and English tutorials.
+            </p>
+
+            {% for resource in learning_resources %}
+
+                <div class="resource-card">
+
+                    <div class="resource-icon">
+                        💻
+                    </div>
+
+                    <div class="resource-details">
+
+                        <h3>{{ resource.topic }}</h3>
+
+                        <div class="resource-buttons">
+
+                            <a href="{{ resource.tamil_link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="resource-link tamil">
+
+                                ▶ Tamil YouTube
+
+                            </a>
+
+                            <a href="{{ resource.english_link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="resource-link english">
+
+                                ▶ English YouTube
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
 
     {% endif %}
 
 
-    <!-- GENERATE AI ROADMAP -->
+    <!-- GENERATE ROADMAP -->
 
     <form method="POST"
           action="{{ url_for('learning_roadmap') }}">
