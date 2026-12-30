@@ -1,6 +1,13 @@
-<!DOCTYPE html><html lang="en">
-<head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Career Recommendation</title><style>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career Recommendation</title>
+
+<style>
 
 * {
     box-sizing: border-box;
@@ -12,8 +19,6 @@ body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg,#667eea,#764ba2);
     min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
 }
 
 .container {
@@ -25,8 +30,6 @@ body {
     border-radius: 16px;
     box-shadow: 0 5px 20px #0002;
 }
-
-/* HEADER */
 
 .header {
     text-align: center;
@@ -42,10 +45,7 @@ body {
 .header p {
     color: #777;
     font-size: 13px;
-    margin: 5px;
 }
-
-/* AI RECOMMENDATION */
 
 .ai-card {
     background: linear-gradient(120deg,#eef2ff,#f5f0ff);
@@ -57,46 +57,33 @@ body {
 
 .ai-card h3 {
     color: #5268d9;
-    margin: 0 0 10px;
-    font-size: 19px;
+    margin-top: 0;
 }
 
 .ai-result {
     font-size: 14px;
     line-height: 1.7;
     color: #444;
-    max-height: 260px;
-    overflow-y: auto;
     overflow-wrap: anywhere;
-    padding-right: 8px;
 }
-
-.ai-result h3 {
-    color: #5268d9;
-    font-size: 15px;
-    margin: 10px 0 5px;
-}
-
-/* THREE MODULES */
 
 .module-grid {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 14px;
     margin-bottom: 15px;
-    align-items: stretch;
 }
 
 .module-card {
     background: #f8f9ff;
     border: 1px solid #dce3ff;
     border-radius: 12px;
-    padding: 13px;
+    padding: 15px;
     min-width: 0;
 }
 
 .module-card h2 {
-    font-size: 16px;
+    font-size: 17px;
     color: #5268d9;
     margin: 0 0 10px;
     padding-bottom: 7px;
@@ -104,84 +91,64 @@ body {
 }
 
 .module-content {
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.7;
     color: #444;
-    max-height: 180px;
-    overflow-y: auto;
-    overflow-x: hidden;
     overflow-wrap: anywhere;
-    padding-right: 5px;
 }
 
 .module-content p {
     margin: 6px 0;
 }
 
-/* LEARNING RESOURCES */
-
 .resources {
     background: #f0f6ff;
     border: 1px solid #cbdcff;
     border-radius: 12px;
-    padding: 12px 15px;
+    padding: 15px;
     margin-bottom: 15px;
 }
 
 .resources h2 {
     color: #5268d9;
-    font-size: 17px;
-    margin: 0 0 5px;
-}
-
-.resources p {
-    color: #777;
-    font-size: 12px;
-    margin: 5px 0 9px;
+    font-size: 18px;
 }
 
 .resource-grid {
     display: grid;
-    grid-template-columns: repeat(5,minmax(0,1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
 }
 
 .resource {
     background: white;
     border: 1px solid #dce3ff;
     border-radius: 9px;
-    padding: 8px;
+    padding: 10px;
     text-align: center;
-    min-width: 0;
 }
 
 .resource strong {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     color: #333;
-    margin-bottom: 7px;
-    overflow-wrap: anywhere;
+    margin-bottom: 8px;
 }
 
 .resource a {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     text-decoration: none;
     color: white;
     background: #667eea;
-    padding: 7px 9px;
+    padding: 8px 10px;
     border-radius: 6px;
-    cursor: pointer;
-    position: relative;
-    z-index: 5;
 }
 
 .resource a:hover {
     background: #764ba2;
 }
-
-/* HOME BUTTON */
 
 .home-btn {
     display: block;
@@ -192,39 +159,10 @@ body {
     padding: 12px;
     border-radius: 9px;
     font-weight: bold;
-    font-size: 14px;
     margin-top: 12px;
 }
 
-.home-btn:hover {
-    opacity: 0.85;
-}
-
-/* TABLET */
-
-@media(max-width:1000px) {
-
-    .module-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .resource-grid {
-        grid-template-columns: repeat(3,minmax(0,1fr));
-    }
-
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-
-    body {
-        padding: 8px;
-    }
-
-    .container {
-        padding: 13px;
-    }
+@media(max-width:700px) {
 
     .module-grid {
         grid-template-columns: 1fr;
@@ -238,13 +176,16 @@ body {
         font-size: 22px;
     }
 
-    .ai-result {
-        max-height: 300px;
-    }
-
 }
 
-</style></head><body><div class="container"><!-- HEADER -->
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
 
 <div class="header">
 
@@ -263,27 +204,58 @@ body {
 
     {% if ai_recommendation %}
 
-    <div class="ai-result" id="aiResult"></div>
+        <div class="ai-result" id="aiResult"></div>
 
     {% else %}
 
-    <p>AI recommendation is not available.</p>
+        <p>AI recommendation is not available.</p>
 
     {% endif %}
 
 </div>
 
 
-<!-- THREE MODULE DETAILS -->
+<!-- FOUR MODULE DETAILS -->
 
 <div class="module-grid">
+
+
+    <!-- EDUCATION DETAILS -->
+
+    <div class="module-card">
+
+        <h2>🎓 1. Education Details</h2>
+
+        <div class="module-content">
+
+        {% if education %}
+
+            <p>
+                <strong>Course:</strong>
+                {{ education.course }}
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                {{ education.department }}
+            </p>
+
+        {% else %}
+
+            <p>No education details found.</p>
+
+        {% endif %}
+
+        </div>
+
+    </div>
 
 
     <!-- SKILLS ASSESSMENT -->
 
     <div class="module-card">
 
-        <h2>📊 1. Skills Assessment</h2>
+        <h2>📊 2. Skills Assessment</h2>
 
         <div class="module-content">
 
@@ -291,10 +263,10 @@ body {
 
             {% for skill in skills %}
 
-            <p>
-                <strong>{{ skill.skill_name }}</strong>
-                - {{ skill.skill_level }}
-            </p>
+                <p>
+                    <strong>{{ skill.skill_name }}</strong>
+                    - {{ skill.skill_level }}
+                </p>
 
             {% endfor %}
 
@@ -313,7 +285,7 @@ body {
 
     <div class="module-card">
 
-        <h2>🎯 2. Skill Gap Analysis</h2>
+        <h2>🎯 3. Skill Gap Analysis</h2>
 
         <div class="module-content">
 
@@ -321,17 +293,17 @@ body {
 
             <p>
                 <strong>Career:</strong>
-                {{ skill_gap.career_field }}
+                {{ skill_gap.career_field or 'Not Selected' }}
             </p>
 
             <p>
                 <strong>Existing Skills:</strong>
-                {{ skill_gap.existing_skills }}
+                {{ skill_gap.existing_skills or 'Not Available' }}
             </p>
 
             <p>
                 <strong>Missing Skills:</strong>
-                {{ skill_gap.missing_skills }}
+                {{ skill_gap.missing_skills or 'Not Available' }}
             </p>
 
         {% else %}
@@ -349,7 +321,7 @@ body {
 
     <div class="module-card">
 
-        <h2>💼 3. Career Interests</h2>
+        <h2>💼 4. Career Interests</h2>
 
         <div class="module-content">
 
@@ -407,19 +379,19 @@ body {
 
         {% for item in learning_links %}
 
-        <div class="resource">
+            <div class="resource">
 
-            <strong>📖 {{ item.skill }}</strong>
+                <strong>📖 {{ item.skill }}</strong>
 
-            <a href="{{ item.url }}"
-               target="_blank"
-               rel="noopener noreferrer">
+                <a href="{{ item.url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                Start Learning →
+                    Start Learning →
 
-            </a>
+                </a>
 
-        </div>
+            </div>
 
         {% endfor %}
 
@@ -437,12 +409,15 @@ body {
 <!-- BACK BUTTON -->
 
 <a href="{{ url_for('home') }}" class="home-btn">
-
     ← Back to Home
-
 </a>
 
-</div><!-- FORMAT AI RESPONSE -->{% if ai_recommendation %}
+</div>
+
+
+<!-- FORMAT AI RESPONSE -->
+
+{% if ai_recommendation %}
 
 <script>
 
@@ -469,7 +444,9 @@ function formatAI(text) {
 document.getElementById("aiResult").innerHTML =
     formatAI(aiText);
 
-</script>{% endif %}
+</script>
+
+{% endif %}
 
 </body>
 </html>
