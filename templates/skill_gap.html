@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Skill Gap Analysis</title>
-
-<style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skill Gap Analysis</title><style>
     * {
         box-sizing: border-box;
     }
@@ -75,6 +75,17 @@
         background: #764ba2;
     }
 
+    .back-btn {
+        display: block;
+        background: #555;
+        color: white;
+        padding: 12px;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-top: 12px;
+    }
+
     @media(max-width: 600px) {
         body {
             padding: 12px;
@@ -98,7 +109,6 @@
 
         <div class="details">
             <strong>Career Field:</strong>
-
             <div>{{ data.career_field }}</div>
         </div>
 
@@ -113,11 +123,9 @@
                     {% for skill in data.existing_skills.split(',') %}
 
                         {% if skill.strip() %}
-
                             <div class="skill-item">
                                 ✓ {{ skill.strip() }}
                             </div>
-
                         {% endif %}
 
                     {% endfor %}
@@ -143,16 +151,12 @@
                     {% for skill in data.missing_skills.split(',') %}
 
                         {% if skill.strip() %}
-
                             <div class="skill-item">
                                 + {{ skill.strip() }}
                             </div>
-
                         {% endif %}
 
                     {% endfor %}
-
-                {% endfor %}
 
                 {% else %}
 
@@ -166,19 +170,20 @@
 
     </div>
 
+    <a href="{{ url_for('recommendation') }}" class="next-btn">
+        Next: AI Career Recommendation ➜
+    </a>
+
 {% else %}
 
     <div class="card">
-
         <h3>No Skill Gap Details Available!</h3>
-
         <p>Please complete your Skills Assessment first.</p>
-
     </div>
 
 {% endif %}
 
-<a href="/" class="next-btn">
+<a href="/" class="back-btn">
     ⬅ Back to Menu
 </a>
 
